@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "mcp__basic-memory__bm_project_list",
+      "mcp__basic-memory__bm_search",
+      "mcp__basic-memory__bm_read",
+      "mcp__basic-memory__bm_recent",
+      "mcp__basic-memory__bm_context"
+    ],
+    "ask": [
+      "Bash(rm *)",
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(npm install *)",
+      "Bash(pip install *)",
+      "PowerShell(Remove-Item *)",
+      "PowerShell(git push *)",
+      "PowerShell(npm install *)",
+      "PowerShell(pip install *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

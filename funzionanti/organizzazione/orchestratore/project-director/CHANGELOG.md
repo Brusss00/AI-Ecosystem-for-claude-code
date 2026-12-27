@@ -1,5 +1,8 @@
 # Changelog: project-director
 
+## 0.7.5
+- Nuovo nome della libreria: AI-Ecosystem (for claude code). Comportamento invariato.
+
 ## 0.7.4
 - Prima versione pubblicata.
 - Nome della libreria aggiornato.

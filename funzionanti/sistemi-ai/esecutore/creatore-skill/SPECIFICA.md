@@ -41,4 +41,4 @@ Se uno strumento non è disponibile prosegue con ciò che può verificare e lasc
 - Con una richiesta vaga fa una domanda e non crea file.
 
 ## Dipendenze
-Modello Sonnet (modificabile su richiesta), Python 3.9+, Claude Code, libreria ecosistema-agenti-ai. `skill-creator` è consigliata, non obbligatoria.
+Modello Sonnet (modificabile su richiesta), Python 3.9+, Claude Code, libreria AI-Ecosystem (for claude code). `skill-creator` è consigliata, non obbligatoria.

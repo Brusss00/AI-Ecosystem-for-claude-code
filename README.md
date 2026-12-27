@@ -1,4 +1,4 @@
-# Ecosistema agenti AI
+# AI-Ecosystem (for claude code)
 
 Una squadra di 8 agenti per [Claude Code](https://code.claude.com/docs/it/quickstart), il programma di Anthropic che si usa dal terminale. Scrivi cosa vuoi realizzare in una frase: il direttore di progetto fa le domande giuste, prepara un piano e, solo dopo il tuo sì, assegna il lavoro agli agenti adatti.
 
@@ -52,6 +52,8 @@ In ordine di consiglio. Se non sai quale scegliere, usa il primo.
 
 ## Installazione
 
+**Parti da zero su Windows?** Segui la [guida passo passo](GUIDA-WINDOWS.md): comprende anche la memoria con Basic Memory, Context7 e le alternative se un comando non funziona. Qui sotto trovi la versione breve, valida anche per macOS e Linux.
+
 ### 1. Claude Code
 
 **Windows**, in PowerShell:
@@ -91,15 +93,15 @@ Si apre il browser: accedi con il **tuo** account Claude. Se il browser non si a
 Al posto di `<proprietario>` scrivi il nome che vedi nell'indirizzo della pagina GitHub del progetto.
 
 ```
-git clone https://github.com/<proprietario>/ecosistema-agenti-ai.git
-cd ecosistema-agenti-ai
+git clone https://github.com/<proprietario>/AI-Ecosystem-for-claude-code.git
+cd AI-Ecosystem-for-claude-code
 ```
 
 Senza Git: nella pagina del repository premi **Code**, poi **Download ZIP**, estrai la cartella e apri il terminale lì dentro.
 
 ### 5. Il comando `eco`
 
-Dal terminale aperto nella cartella `ecosistema-agenti-ai`, una volta sola:
+Dal terminale aperto nella cartella `AI-Ecosystem-for-claude-code`, una volta sola:
 
 **Windows**, in PowerShell:
 
@@ -157,7 +159,7 @@ L'elenco completo è in [COMANDI-ECO.txt](COMANDI-ECO.txt).
 Per avere gli agenti in tutte le tue sessioni di Claude Code, senza usare `eco`:
 
 ```
-claude plugin marketplace add <proprietario>/ecosistema-agenti-ai
+claude plugin marketplace add <proprietario>/AI-Ecosystem-for-claude-code
 ```
 
 Se hai già scaricato la cartella, dal suo interno puoi usare invece `claude plugin marketplace add ./`.
@@ -165,12 +167,12 @@ Se hai già scaricato la cartella, dal suo interno puoi usare invece `claude plu
 **La squadra**, da installare insieme perché il direttore può chiamare solo gli agenti presenti:
 
 ```
-claude plugin install project-director@ecosistema-agenti-ai
-claude plugin install art-director@ecosistema-agenti-ai
-claude plugin install full-stack-developer@ecosistema-agenti-ai
-claude plugin install revisore@ecosistema-agenti-ai
-claude plugin install ricercatore@ecosistema-agenti-ai
-claude plugin install prompt-engineer@ecosistema-agenti-ai
+claude plugin install project-director@ai-ecosystem-for-claude-code
+claude plugin install art-director@ai-ecosystem-for-claude-code
+claude plugin install full-stack-developer@ai-ecosystem-for-claude-code
+claude plugin install revisore@ai-ecosystem-for-claude-code
+claude plugin install ricercatore@ai-ecosystem-for-claude-code
+claude plugin install prompt-engineer@ai-ecosystem-for-claude-code
 ```
 
 Poi, dalla cartella del tuo progetto:
@@ -179,11 +181,11 @@ Poi, dalla cartella del tuo progetto:
 claude --agent project-director:project-director
 ```
 
-**I due creatori** lavorano sui file della libreria: servono solo a chi vuole creare agenti o skill, vanno installati insieme e usati dalla cartella `ecosistema-agenti-ai`.
+**I due creatori** lavorano sui file della libreria: servono solo a chi vuole creare agenti o skill, vanno installati insieme e usati dalla cartella `AI-Ecosystem-for-claude-code`.
 
 ```
-claude plugin install creatore-agenti@ecosistema-agenti-ai
-claude plugin install creatore-skill@ecosistema-agenti-ai
+claude plugin install creatore-agenti@ai-ecosystem-for-claude-code
+claude plugin install creatore-skill@ai-ecosystem-for-claude-code
 ```
 
 Guida ufficiale: [plugin](https://code.claude.com/docs/it/plugins/install).
@@ -199,7 +201,7 @@ L'agente svolge il compito e riporta il risultato nella conversazione. Per il di
 
 ## Avviare senza eco
 
-Claude Code può caricare un agente direttamente dalla cartella scaricata, solo per quella sessione. Dalla cartella `ecosistema-agenti-ai`:
+Claude Code può caricare un agente direttamente dalla cartella scaricata, solo per quella sessione. Dalla cartella `AI-Ecosystem-for-claude-code`:
 
 ```
 claude --plugin-dir ./funzionanti/ricerca/ricercatore/ricercatore --agent ricercatore:ricercatore
@@ -261,13 +263,15 @@ Guida ufficiale: [costi](https://code.claude.com/docs/it/costs).
 
 ## Memoria tra una sessione e l'altra (facoltativa)
 
-`project-director` può leggere e salvare note con [Basic Memory](https://docs.basicmemory.com/start-here/quickstart-local), un programma separato. Senza, lo dice in una riga e lavora lo stesso. Se vuoi usarlo, installalo seguendo la sua guida e collegalo **con questo nome**, altrimenti il direttore non lo trova:
+`project-director` può leggere e salvare note con [Basic Memory](https://docs.basicmemory.com/start-here/quickstart-local), un programma separato. Senza, lo dice in una riga e lavora lo stesso. Con [uv](https://docs.astral.sh/uv/getting-started/installation/) installato:
 
 ```
-claude mcp add -s user basic-memory basic-memory mcp
+uv tool install --python 3.13 basic-memory
+basic-memory project add note "$HOME/note-ai" --default
+claude mcp add --scope user basic-memory -- basic-memory mcp
 ```
 
-Se hai più progetti di note, scrivi nel tuo `CLAUDE.md` quale usare.
+Il nome del collegamento deve essere `basic-memory`, altrimenti il direttore non lo trova. Poi indica nel tuo `CLAUDE.md` personale di usare il progetto `note`: il testo pronto è in [CLAUDE-personale.esempio.md](configurazione/CLAUDE-personale.esempio.md). I passi spiegati sono nella [guida per Windows](GUIDA-WINDOWS.md#8-basic-memory-la-memoria-tra-le-sessioni), l'uso consigliato in [CONNETTORI.md](configurazione/CONNETTORI.md).
 
 ## Problemi comuni
 
@@ -285,12 +289,12 @@ Se hai più progetti di note, scrivi nel tuo `CLAUDE.md` quale usare.
 
 - Con Git, dalla cartella della libreria: `git pull`, poi `eco verifica`.
 - Con lo ZIP: scarica quello nuovo e sostituisci la cartella.
-- Dal marketplace: `claude plugin marketplace update ecosistema-agenti-ai`, poi per ogni plugin `claude plugin update <nome>@ecosistema-agenti-ai`.
+- Dal marketplace: `claude plugin marketplace update ai-ecosystem-for-claude-code`, poi per ogni plugin `claude plugin update <nome>@ai-ecosystem-for-claude-code`.
 
 ## Disinstallare
 
-- Dal marketplace: `claude plugin uninstall <nome>@ecosistema-agenti-ai` per ogni plugin, poi `claude plugin marketplace remove ecosistema-agenti-ai`.
-- Elimina la cartella `ecosistema-agenti-ai` e togli `strumenti` dal PATH: su Windows in "Modifica le variabili di ambiente per l'account", su macOS e Linux cancellando la riga aggiunta a `~/.zshrc` o `~/.bashrc`.
+- Dal marketplace: `claude plugin uninstall <nome>@ai-ecosystem-for-claude-code` per ogni plugin, poi `claude plugin marketplace remove ai-ecosystem-for-claude-code`.
+- Elimina la cartella `AI-Ecosystem-for-claude-code` e togli `strumenti` dal PATH: su Windows in "Modifica le variabili di ambiente per l'account", su macOS e Linux cancellando la riga aggiunta a `~/.zshrc` o `~/.bashrc`.
 - Claude Code si rimuove a parte: [guida ufficiale](https://code.claude.com/docs/it/setup).
 
 ## Limiti
@@ -307,7 +311,9 @@ Se hai più progetti di note, scrivi nel tuo `CLAUDE.md` quale usare.
 |---|---|
 | `funzionanti/` | Gli agenti pronti, in `<ambito>/<ruolo>/<nome>/` |
 | `prototipi/` | Quelli in sviluppo, compresi quelli che crei tu |
-| `archiviati/` | Quelli non più in uso |
+| `archiviati/`, `DEPRECATED/` | Quelli non più in uso o sostituiti da altri |
+| `GUIDA-WINDOWS.md` | Installazione passo passo da un PC vuoto |
+| `configurazione/` | Esempi di istruzioni e permessi, uso dei connettori, controllo del PC |
 | `strumenti/` | Il comando `eco`, i suoi test e i modelli |
 | `CATALOGO.md` | Elenco generato con `eco catalogo` |
 | `CLAUDE.md` | Regole per chi modifica la libreria con Claude Code |

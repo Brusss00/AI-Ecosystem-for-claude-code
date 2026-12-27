@@ -1,4 +1,4 @@
-# ecosistema-agenti-ai
+# AI-Ecosystem (for claude code)
 
 Libreria di agenti e skill per Claude Code. Rispondi in italiano. Struttura e comandi sono in README.md; i comandi `eco` in COMANDI-ECO.txt. Dove `python` non esiste (macOS, Linux) usa `python3`.
 

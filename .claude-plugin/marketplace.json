@@ -1,7 +1,7 @@
 {
-  "name": "ecosistema-agenti-ai",
+  "name": "ai-ecosystem-for-claude-code",
   "owner": {
-    "name": "Ecosistema agenti AI"
+    "name": "AI-Ecosystem (for claude code)"
   },
   "description": "Agenti e skill funzionanti per Claude Code",
   "plugins": [
@@ -28,12 +28,12 @@
     {
       "name": "creatore-agenti",
       "source": "./funzionanti/sistemi-ai/esecutore/creatore-agenti",
-      "description": "Crea, configura, verifica e mantiene agenti per Claude Code di qualsiasi ambito nella libreria ecosistema-agenti-ai. Usalo quando si vuole un nuovo agente o correggerne uno esistente."
+      "description": "Crea, configura, verifica e mantiene agenti per Claude Code di qualsiasi ambito nella libreria AI-Ecosystem (for claude code). Usalo quando si vuole un nuovo agente o correggerne uno esistente."
     },
     {
       "name": "creatore-skill",
       "source": "./funzionanti/sistemi-ai/esecutore/creatore-skill",
-      "description": "Crea o migliora skill per Claude nella libreria ecosistema-agenti-ai: progetta, scrive, prova e documenta. Usalo quando si vuole una nuova skill o correggerne una esistente."
+      "description": "Crea o migliora skill per Claude nella libreria AI-Ecosystem (for claude code): progetta, scrive, prova e documenta. Usalo quando si vuole una nuova skill o correggerne una esistente."
     },
     {
       "name": "full-stack-developer",

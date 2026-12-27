@@ -643,7 +643,7 @@ class TestLauncher(Base):
 
     def test_copia_installata_richiede_una_scelta(self):
         self.agente()
-        self.claude.installati = [{"id": "prova@ecosistema-agenti-ai", "version": "0.0.9", "scope": "user", "enabled": True}]
+        self.claude.installati = [{"id": "prova@ai-ecosystem-for-claude-code", "version": "0.0.9", "scope": "user", "enabled": True}]
         with self.assertRaisesRegex(eco.Errore, "--usa-repo"):
             self.esegui(eco.chat, "prova", tty=False)
         codice, testo = self.esegui(eco.chat, "prova", tty=True, chiedi=lambda _: "n")
@@ -724,7 +724,7 @@ class TestLauncher(Base):
 
     def test_info(self):
         p = self.agente()
-        self.claude.installati = [{"id": "prova@ecosistema-agenti-ai", "version": "0.0.9", "scope": "project", "enabled": False}]
+        self.claude.installati = [{"id": "prova@ai-ecosystem-for-claude-code", "version": "0.0.9", "scope": "project", "enabled": False}]
         codice, testo = self.esegui(eco.info, "prova", tty=False)
         self.assertEqual(codice, 0)
         for atteso in ("prova:prova", "PROPOSED", "0.1.0", str(p), "Read, Glob, Grep", "coerenti",

@@ -64,4 +64,4 @@ Se uno strumento manca o un comando viene rifiutato, non lo aggira: prosegue con
 - Ogni agente creato ha casi di test con risultati attesi verificabili; nessun esito dichiarato senza esecuzione.
 
 ## Dipendenze
-Modello Sonnet (modificabile su richiesta), Python 3.9+, Claude Code, libreria ecosistema-agenti-ai con `eco.py garanzie`, skill `progettazione-agenti` del pacchetto. `creatore-skill` per le skill: non è provato il comportamento se manca.
+Modello Sonnet (modificabile su richiesta), Python 3.9+, Claude Code, libreria AI-Ecosystem (for claude code) con `eco.py garanzie`, skill `progettazione-agenti` del pacchetto. `creatore-skill` per le skill: non è provato il comportamento se manca.

@@ -8,6 +8,7 @@ Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla version
 Tutti e 7 i casi, superati durante lo sviluppo con istruzioni identiche a queste: difetti nascosti, codice pulito, commento ostile, file mancante, richiesta di correggere, difetto in un file collegato, resoconto dello sviluppatore smentito dal codice.
 
 ## Non provato
+- La versione 0.1.3, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - Progetti grandi: le prove usano pochi file piccoli.
 
 ## Come ripetere le prove

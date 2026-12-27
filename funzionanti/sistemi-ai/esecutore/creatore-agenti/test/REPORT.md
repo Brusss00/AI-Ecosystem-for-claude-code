@@ -8,6 +8,7 @@ Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla version
 I casi previsti, superati su versioni diverse e per la maggior parte su versioni precedenti all'ultima: creazione di agenti di ambiti diversi, richiesta vaga, doppione, punti delicati aperti, agente automatizzato, delega di una skill dedicata a `creatore-skill`.
 
 ## Non provato
+- La versione 0.3.3, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - La versione 0.3.2, che cambia il nome della libreria e aggiunge la nota su `python3`.
 - Il comportamento se `creatore-skill` manca.
 - Il caso `normale-altro-ambito` con la richiesta attuale: nelle prove l'argomento era un altro.

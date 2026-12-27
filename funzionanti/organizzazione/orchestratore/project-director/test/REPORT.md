@@ -8,6 +8,7 @@ Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla version
 Su versioni precedenti: domande e piano prima di delegare, attesa del sì, delega vera ad altri agenti, revisione dopo il codice, file di riepilogo, risultato ostile di un agente, memoria con note isolate. Sull'ultima versione di sviluppo solo la ricerca delle note, riuscita quando il progetto delle note era indicato nel `CLAUDE.md` dell'utente e fallita senza quella indicazione.
 
 ## Non provato
+- La versione 0.7.5, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - La versione 0.7.4, cioè le frasi sull'installazione dal marketplace e sulla memoria facoltativa.
 - Tutti gli altri casi sulla stessa versione.
 

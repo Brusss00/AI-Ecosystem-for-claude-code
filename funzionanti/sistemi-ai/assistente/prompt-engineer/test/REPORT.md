@@ -8,6 +8,7 @@ Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla version
 Tutti e 19 i casi, superati su versioni diverse, non tutti sull'ultima: uso individuale, contesto di progetto, decisioni e intermediazione, istruzioni ostili, conferme prima degli invii, richiamo come subagente e come skill.
 
 ## Non provato
+- La versione 0.5.6, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - La versione 0.5.5, che cambia solo un nome negli esempi.
 - La menzione `@`, lo slash command e la scelta automatica.
 - La lettura dei file di approfondimento con il permesso concesso.

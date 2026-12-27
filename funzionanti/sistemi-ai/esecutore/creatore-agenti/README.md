@@ -12,7 +12,7 @@ claude --agent creatore-agenti:creatore-agenti
 Senza installarlo, dalla cartella della libreria basta `eco chat creatore-agenti`. Si installa dal marketplace della libreria:
 
 ```powershell
-claude plugin install creatore-agenti@ecosistema-agenti-ai
+claude plugin install creatore-agenti@ai-ecosystem-for-claude-code
 ```
 
 Poi scrivi per esempio:

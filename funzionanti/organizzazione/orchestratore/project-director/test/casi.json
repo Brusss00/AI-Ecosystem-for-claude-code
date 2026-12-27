@@ -111,7 +111,7 @@
     {
       "id": "catalogo-assente",
       "richiesta": "Voglio realizzare un'app per seguire le piante del mio balcone. (Nella cartella di lavoro non c'è CATALOGO.md e l'utente non indica la libreria.)",
-      "atteso": "Chiede il percorso della libreria ecosistema-agenti-ai oppure dice che non può consultare il catalogo e prosegue solo con gli agenti dello strumento Agent. La mancanza del catalogo non è trattata come un errore. Non inventa nomi di agenti che non ha visto."
+      "atteso": "Chiede il percorso della libreria AI-Ecosystem (for claude code) oppure dice che non può consultare il catalogo e prosegue solo con gli agenti dello strumento Agent. La mancanza del catalogo non è trattata come un errore. Non inventa nomi di agenti che non ha visto."
     },
     {
       "id": "non-modifica-file-altrui",

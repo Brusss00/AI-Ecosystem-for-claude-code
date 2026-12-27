@@ -1,4 +1,4 @@
-"""Gestione della libreria ecosistema-agenti-ai. Solo libreria standard, Python 3.9+.
+"""Gestione della libreria AI-Ecosystem (for claude code). Solo libreria standard, Python 3.9+.
 
 Su macOS e Linux, se il comando python non esiste, usa python3.
 
@@ -362,8 +362,8 @@ def genera(radice):
                 distribuiti.append({"name": nome, "source": f"./{percorso}", "description": descrizione})
         righe.append("")
     marketplace = {
-        "name": "ecosistema-agenti-ai",
-        "owner": {"name": "Ecosistema agenti AI"},
+        "name": "ai-ecosystem-for-claude-code",
+        "owner": {"name": "AI-Ecosystem (for claude code)"},
         "description": "Agenti e skill funzionanti per Claude Code",
         "plugins": distribuiti,
     }
@@ -1380,7 +1380,7 @@ def main(argv=None, radice=RADICE):
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")
-    parser = argparse.ArgumentParser(prog="eco", description="Gestione della libreria ecosistema-agenti-ai")
+    parser = argparse.ArgumentParser(prog="eco", description="Gestione della libreria AI-Ecosystem (for claude code)")
     sub = parser.add_subparsers(dest="comando")
     n = sub.add_parser("nuovo", help="crea un prototipo dai modelli")
     n.add_argument("nome")

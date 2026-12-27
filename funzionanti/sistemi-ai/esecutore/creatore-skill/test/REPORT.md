@@ -8,6 +8,7 @@ Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla version
 Tutti gli 8 casi, superati su una versione precedente: creazione completa, richiesta vaga, doppione, richiesta che non è una skill, istruzioni ostili, modifica con approvazione, prove non eseguibili, preparazione alla promozione.
 
 ## Non provato
+- La versione 0.2.4, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - La versione 0.2.3, che cambia il nome della libreria e aggiunge la nota su `python3`.
 - I casi `doppione` e `richiede-approvazione` con i pacchetti nominati oggi: nelle prove il bersaglio era un altro.
 - macOS e Linux.

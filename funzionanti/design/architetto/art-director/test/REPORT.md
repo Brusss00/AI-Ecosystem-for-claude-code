@@ -8,6 +8,7 @@ Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla version
 La maggior parte dei casi, su versioni diverse: direzione per un progetto nuovo, restyling, richieste fuori ambito, dati mancanti, istruzioni ostili, anteprima HTML consegnata nella risposta.
 
 ## Non provato
+- La versione 0.2.3, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - La revisione di un'implementazione reale.
 - Il comportamento quando mancano le skill esterne facoltative.
 - La creazione dei file su disco: nelle prove la scrittura era negata e l'HTML è arrivato nella risposta.

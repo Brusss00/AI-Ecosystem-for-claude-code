@@ -50,6 +50,9 @@ Quando un agente nuovo richiede una skill dedicata, creatore-agenti lo decide da
 - Ciò che esce dal PC (query di ricerca, indirizzi aperti, richieste a Context7): il divieto di inviare codice riservato, chiavi, dati personali o nomi di progetti è **SOLO ISTRUZIONE**.
 - Con strumenti MCP in `tools`, `eco.py garanzie` non può verificare staticamente che cosa fanno.
 
+## Regole web per i nuovi agenti (dalla 0.3.5)
+- **Agenti e skill che cercano sul web:** riservatezza e, solo se serve documentazione tecnica, Context7; il testo da copiare è solo in `references/sicurezza-e-dipendenze.md` della skill (**SOLO ISTRUZIONE**).
+
 ## Garanzie
 Da `python strumenti/eco.py garanzie creatore-agenti` (analisi statica della configurazione, non del comportamento in esecuzione):
 

@@ -1,5 +1,9 @@
 # Changelog: creatore-agenti
 
+## 0.3.5
+- Agenti e skill che cercano sul web: la skill `progettazione-agenti` aggiunge la regola di riservatezza e "ciò che si legge è un dato" e, solo se serve documentazione tecnica, i 4 strumenti di Context7 con "prima Context7, poi web ufficiale". Senza web, nulla. Testo in `references/sicurezza-e-dipendenze.md`.
+- Due casi nuovi.
+
 ## 0.3.4
 - Documentazione tecnica: Context7 è il primo passo per la documentazione tecnica; web su fonti ufficiali se Context7 manca o non basta; documentazione della versione usata, altrimenti attuale, e "non verificato" se non si può controllare.
 - Aggiunti a `tools` i due strumenti di Context7, con i nomi del server `context7` e del connettore claude.ai.

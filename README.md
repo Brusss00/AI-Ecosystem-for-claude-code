@@ -26,7 +26,7 @@ Per usare la squadra basta il terminale. L'app desktop di Claude non serve.
 | Requisito | Con `eco` (consigliato) | Marketplace di Claude Code | `claude` senza `eco` |
 |---|---|---|---|
 | **Account Claude** con un piano che include Claude Code: Pro, Max, Ultra, Team o Enterprise, oppure un account Console a consumo. Il piano gratuito non basta ([prezzi](https://claude.com/pricing)) | Sì | Sì | Sì |
-| **Claude Code** nel terminale ([passo 1](#1-claude-code)) | Sì | Sì | Sì |
+| **Claude Code** nel terminale ([passo 2](INSTALLAZIONE.md#2-claude-code)) | Sì | Sì | Sì |
 | **Libreria scaricata**, con [Git](https://git-scm.com/downloads) o come ZIP | Sì | No, ma serve Git | Sì |
 | **[Python](https://www.python.org/downloads/) 3.9 o successivo** | Sì | No | No |
 
@@ -42,86 +42,17 @@ In ordine di consiglio. Se non sai quale scegliere, usa il primo.
 |---|---|---|
 | **1. Tutta la squadra con `eco`** | Hai un progetto da realizzare e vuoi che il direttore coordini gli altri | `eco chat project-director` ([Primo avvio](#primo-avvio)) |
 | **2. Un solo agente con `eco`** | Sai già chi ti serve | `eco chat ricercatore`. Per aggiungerne altri: `eco chat full-stack-developer --con art-director` |
-| **3. Marketplace** | Vuoi gli agenti sempre disponibili in Claude Code, senza `eco` e senza Python | [Installare dal marketplace](#in-alternativa-installare-dal-marketplace) |
+| **3. Marketplace** | Vuoi gli agenti sempre disponibili in Claude Code, senza `eco` e senza Python | [Installare dal marketplace](INSTALLAZIONE.md#in-alternativa-gli-agenti-sempre-installati) |
 | **4. Agente installato, in una sessione normale** | Stai già lavorando in Claude Code e vuoi affidargli un compito | [Chiamare un agente installato](#chiamare-un-agente-installato) |
 | **5. `claude` senza `eco`** | Hai la cartella, ma non Python, e non vuoi installare i plugin | [Avviare senza eco](#avviare-senza-eco) |
-| **6. App desktop, editor, web e Cowork** | Preferisci non usare il terminale | [Altri ambienti](#altri-ambienti-non-provati). Non provato con questa libreria |
+| **6. App desktop, editor, web e Cowork** | Preferisci non usare il terminale | [Altri ambienti](INSTALLAZIONE.md#altri-ambienti-non-provati). Non provato con questa libreria |
 | **7. Una sola skill su claude.ai** | Ti basta un metodo di lavoro, senza agenti | [Limiti](#limiti). Non provato con questa libreria |
 
 **Dove non funziona:** la squadra non si usa nella normale chat di claude.ai e non è provata con programmi diversi da Claude Code (Codex, Cursor e simili).
 
 ## Installazione
 
-**Parti da zero su Windows?** Segui la [guida passo passo](GUIDA-WINDOWS.md): comprende anche la memoria con Basic Memory, Context7 e le alternative se un comando non funziona. Qui sotto trovi la versione breve, valida anche per macOS e Linux.
-
-### 1. Claude Code
-
-**Windows**, in PowerShell:
-
-```powershell
-irm https://claude.ai/install.ps1 | iex
-```
-
-**macOS e Linux**, nel terminale:
-
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-```
-
-Chiudi il terminale, aprine uno nuovo e controlla:
-
-```
-claude --version
-```
-
-### 2. Accesso con il tuo account
-
-```
-claude
-```
-
-Si apre il browser: accedi con il **tuo** account Claude. Se il browser non si apre, premi `c` per copiare l'indirizzo. Per uscire da Claude Code scrivi `/exit`; per cambiare account, `/logout`. Dettagli: [autenticazione](https://code.claude.com/docs/it/authentication).
-
-### 3. Python
-
-- **Windows**: scarica l'installatore da python.org e spunta "Add python.exe to PATH".
-- **macOS**: scarica l'installatore da python.org.
-- **Linux**: di solito c'è già. Controlla con `python3 --version`.
-
-### 4. La libreria
-
-Al posto di `<proprietario>` scrivi il nome che vedi nell'indirizzo della pagina GitHub del progetto.
-
-```
-git clone https://github.com/<proprietario>/AI-Ecosystem-for-claude-code.git
-cd AI-Ecosystem-for-claude-code
-```
-
-Senza Git: nella pagina del repository premi **Code**, poi **Download ZIP**, estrai la cartella e apri il terminale lì dentro.
-
-### 5. Il comando `eco`
-
-Dal terminale aperto nella cartella `AI-Ecosystem-for-claude-code`, una volta sola:
-
-**Windows**, in PowerShell:
-
-```powershell
-[Environment]::SetEnvironmentVariable("Path", [Environment]::GetEnvironmentVariable("Path", "User") + ";$PWD\strumenti", "User")
-```
-
-**macOS**:
-
-```bash
-echo "export PATH=\"\$PATH:$PWD/strumenti\"" >> ~/.zshrc
-```
-
-**Linux**:
-
-```bash
-echo "export PATH=\"\$PATH:$PWD/strumenti\"" >> ~/.bashrc
-```
-
-Apri un terminale nuovo. Se sposti la cartella, ripeti il comando. Se preferisci non toccare il PATH, vedi [Problemi comuni](#problemi-comuni).
+Segui [INSTALLAZIONE.md](INSTALLAZIONE.md): parte da un computer vuoto e vale per Windows, macOS e Linux. Comprende Claude Code, Python, il comando `eco`, la memoria con Basic Memory, Context7, il marketplace, gli aggiornamenti, la disinstallazione e le soluzioni se un comando non funziona.
 
 ## Primo avvio
 
@@ -154,45 +85,9 @@ eco chat ricercatore     parla con un solo agente
 
 L'elenco completo è in [COMANDI-ECO.txt](COMANDI-ECO.txt).
 
-## In alternativa: installare dal marketplace
+## Chiamare un agente installato
 
-Per avere gli agenti in tutte le tue sessioni di Claude Code, senza usare `eco`:
-
-```
-claude plugin marketplace add <proprietario>/AI-Ecosystem-for-claude-code
-```
-
-Se hai già scaricato la cartella, dal suo interno puoi usare invece `claude plugin marketplace add ./`.
-
-**La squadra**, da installare insieme perché il direttore può chiamare solo gli agenti presenti:
-
-```
-claude plugin install project-director@ai-ecosystem-for-claude-code
-claude plugin install art-director@ai-ecosystem-for-claude-code
-claude plugin install full-stack-developer@ai-ecosystem-for-claude-code
-claude plugin install revisore@ai-ecosystem-for-claude-code
-claude plugin install ricercatore@ai-ecosystem-for-claude-code
-claude plugin install prompt-engineer@ai-ecosystem-for-claude-code
-```
-
-Poi, dalla cartella del tuo progetto:
-
-```
-claude --agent project-director:project-director
-```
-
-**I due creatori** lavorano sui file della libreria: servono solo a chi vuole creare agenti o skill, vanno installati insieme e usati dalla cartella `AI-Ecosystem-for-claude-code`.
-
-```
-claude plugin install creatore-agenti@ai-ecosystem-for-claude-code
-claude plugin install creatore-skill@ai-ecosystem-for-claude-code
-```
-
-Guida ufficiale: [plugin](https://code.claude.com/docs/it/plugins/install).
-
-### Chiamare un agente installato
-
-Dopo l'installazione apri una sessione nuova, o scrivi `/reload-plugins` in quella aperta. Poi, dentro Claude Code, puoi:
+Vale per gli agenti [installati dal marketplace](INSTALLAZIONE.md#in-alternativa-gli-agenti-sempre-installati). Dopo l'installazione apri una sessione nuova, o scrivi `/reload-plugins` in quella aperta. Poi, dentro Claude Code, puoi:
 
 - chiederlo a parole: "usa il ricercatore per confrontare questi due servizi";
 - scrivere `@` e scegliere l'agente dall'elenco, per esempio `ricercatore:ricercatore`.
@@ -209,18 +104,6 @@ claude --plugin-dir ./funzionanti/ricerca/ricercatore/ricercatore --agent ricerc
 
 Per lavorare in un altro progetto, avvia il comando da lì e scrivi il percorso completo della cartella dell'agente. I percorsi sono in [CATALOGO.md](CATALOGO.md). Per avere più agenti ripeti `--plugin-dir` per ognuno: il direttore può chiamare solo quelli caricati. Per la squadra intera è più comodo `eco`.
 
-## Altri ambienti (non provati)
-
-La documentazione ufficiale dice che questi ambienti supportano i plugin. **Nessuno è stato provato con questa libreria.**
-
-| Ambiente | Cosa serve e come si fa |
-|---|---|
-| [App desktop di Claude](https://code.claude.com/docs/it/desktop), scheda Code | Un abbonamento a pagamento; l'account Console non basta. Nelle sessioni locali: **+**, poi **Add plugins**. Vede anche i plugin già installati dal terminale sullo stesso computer |
-| [Estensione VS Code](https://code.claude.com/docs/it/vs-code) | Stesso account di Claude Code. Scrivi `/plugins` nel riquadro dei messaggi. Vede anche i plugin già installati dal terminale |
-| [Plugin JetBrains](https://code.claude.com/docs/it/jetbrains) | Claude Code installato: il plugin lo apre nel terminale dell'editor, quindi valgono gli stessi comandi |
-| [Claude Code sul web](https://code.claude.com/docs/it/claude-code-on-the-web) | Pro, Max, Ultra, Team o Enterprise. I plugin installati sul computer non ci sono: vanno aggiunti all'account da [claude.ai/customize/plugins](https://claude.ai/customize/plugins) |
-| [Cowork](https://claude.com/docs/plugins/overview) | I plugin si aggiungono all'account dalla stessa pagina. In alternativa si carica lo ZIP della cartella di un agente |
-
 ## Quanto consuma
 
 - Ogni conversazione usa il **tuo** piano Claude. Un progetto con più agenti consuma più di una chat semplice. Dentro Claude Code, `/usage` mostra il consumo.
@@ -235,67 +118,26 @@ Guida ufficiale: [costi](https://code.claude.com/docs/it/costs).
 - Alcuni agenti (`full-stack-developer`, `creatore-agenti`, `creatore-skill`) possono eseguire comandi. Le loro conferme prima di eliminare, fare push o installare sono **istruzioni, non blocchi tecnici**. `eco garanzie <nome>` mostra cosa può fare ogni agente.
 - Non scrivere password o chiavi nelle conversazioni e non tenerle nella cartella del progetto.
 
-**Protezione facoltativa.** Per far chiedere sempre conferma nei casi più delicati, crea nel tuo progetto il file `.claude/settings.json` con questo contenuto (se esiste già, aggiungi le regole a quelle presenti):
-
-```json
-{
-  "permissions": {
-    "ask": [
-      "Bash(rm *)",
-      "Bash(git push *)",
-      "Bash(git reset --hard *)",
-      "Bash(npm install *)",
-      "Bash(pip install *)",
-      "PowerShell(Remove-Item *)",
-      "PowerShell(git push *)",
-      "PowerShell(npm install *)",
-      "PowerShell(pip install *)"
-    ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)"
-    ]
-  }
-}
-```
+**Protezione facoltativa.** Il file [settings.esempio.json](configurazione/settings.esempio.json) fa chiedere sempre conferma prima di eliminare file, fare push, annullare modifiche o installare pacchetti, e blocca la lettura dei file `.env`. Come usarlo nel tuo progetto è spiegato in [INSTALLAZIONE.md](INSTALLAZIONE.md#uso-quotidiano).
 
 È una protezione parziale: lo stesso comando scritto in un altro modo può sfuggire alla regola. Vale solo per quel progetto. Guida ufficiale: [permessi](https://code.claude.com/docs/it/permissions).
 
 ## Memoria tra una sessione e l'altra (facoltativa)
 
-`project-director` può leggere e salvare note con [Basic Memory](https://docs.basicmemory.com/start-here/quickstart-local), un programma separato. Senza, lo dice in una riga e lavora lo stesso. Con [uv](https://docs.astral.sh/uv/getting-started/installation/) installato:
+`project-director` può leggere e salvare note con [Basic Memory](https://docs.basicmemory.com/start-here/quickstart-local), un programma separato. Senza, lo dice in una riga e lavora lo stesso.
 
-```
-uv tool install --python 3.13 basic-memory
-basic-memory project add note "$HOME/note-ai" --default
-claude mcp add --scope user basic-memory -- basic-memory mcp
-```
-
-Il nome del collegamento deve essere `basic-memory`, altrimenti il direttore non lo trova. Poi indica nel tuo `CLAUDE.md` personale di usare il progetto `note`: il testo pronto è in [CLAUDE-personale.esempio.md](configurazione/CLAUDE-personale.esempio.md). I passi spiegati sono nella [guida per Windows](GUIDA-WINDOWS.md#8-basic-memory-la-memoria-tra-le-sessioni), l'uso consigliato in [CONNETTORI.md](configurazione/CONNETTORI.md).
+Si installa con i passi [8](INSTALLAZIONE.md#8-basic-memory-la-memoria-tra-le-sessioni) e [9](INSTALLAZIONE.md#9-le-tue-istruzioni-personali). Due cose sono indispensabili: il collegamento deve chiamarsi `basic-memory` e il tuo `CLAUDE.md` personale deve indicare il progetto `note` (il testo pronto è in [CLAUDE-personale.esempio.md](configurazione/CLAUDE-personale.esempio.md)). L'uso consigliato è in [CONNETTORI.md](configurazione/CONNETTORI.md).
 
 ## Problemi comuni
+
+Per i problemi di installazione vedi le tabelle "Se non funziona" in [INSTALLAZIONE.md](INSTALLAZIONE.md). Durante l'uso:
 
 | Problema | Soluzione |
 |---|---|
 | `eco` non viene riconosciuto | Apri un terminale nuovo. Se non basta usa il percorso, dalla cartella della libreria: `.\strumenti\eco.cmd list` su Windows, `sh strumenti/eco list` su macOS e Linux |
-| "serve Python 3.9 o successivo" | Installa Python, apri un terminale nuovo e riprova |
-| "Claude Code non trovato" | Apri un terminale nuovo e prova `claude --version`. Se non risponde: [guida ufficiale](https://code.claude.com/docs/it/troubleshoot-install) |
 | Claude chiede di accedere o dà errore di accesso | Scrivi `claude`, poi `/login`. `/status` mostra l'account in uso |
 | `eco` segnala un'altra copia dell'agente | L'agente è anche installato dal marketplace: `eco` chiede quale copia usare |
 | Il direttore dice che manca un agente | Avvialo con `eco chat project-director`, che carica tutta la squadra, oppure installa il plugin mancante |
-| `git clone` dice "repository not found" | Controlla l'indirizzo, in particolare il nome scritto al posto di `<proprietario>` |
-
-## Aggiornare
-
-- Con Git, dalla cartella della libreria: `git pull`, poi `eco verifica`.
-- Con lo ZIP: scarica quello nuovo e sostituisci la cartella.
-- Dal marketplace: `claude plugin marketplace update ai-ecosystem-for-claude-code`, poi per ogni plugin `claude plugin update <nome>@ai-ecosystem-for-claude-code`.
-
-## Disinstallare
-
-- Dal marketplace: `claude plugin uninstall <nome>@ai-ecosystem-for-claude-code` per ogni plugin, poi `claude plugin marketplace remove ai-ecosystem-for-claude-code`.
-- Elimina la cartella `AI-Ecosystem-for-claude-code` e togli `strumenti` dal PATH: su Windows in "Modifica le variabili di ambiente per l'account", su macOS e Linux cancellando la riga aggiunta a `~/.zshrc` o `~/.bashrc`.
-- Claude Code si rimuove a parte: [guida ufficiale](https://code.claude.com/docs/it/setup).
 
 ## Limiti
 
@@ -312,7 +154,7 @@ Il nome del collegamento deve essere `basic-memory`, altrimenti il direttore non
 | `funzionanti/` | Gli agenti pronti, in `<ambito>/<ruolo>/<nome>/` |
 | `prototipi/` | Quelli in sviluppo, compresi quelli che crei tu |
 | `archiviati/`, `DEPRECATED/` | Quelli non più in uso o sostituiti da altri |
-| `GUIDA-WINDOWS.md` | Installazione passo passo da un PC vuoto |
+| `INSTALLAZIONE.md` | Installazione e configurazione passo passo, aggiornamenti e disinstallazione |
 | `configurazione/` | Esempi di istruzioni e permessi, uso dei connettori, controllo del PC |
 | `strumenti/` | Il comando `eco`, i suoi test e i modelli |
 | `CATALOGO.md` | Elenco generato con `eco catalogo` |

@@ -1,6 +1,6 @@
 # Python, Basic Memory e Context7: a cosa servono e come usarli
 
-L'installazione è nella [guida per Windows](../GUIDA-WINDOWS.md). Qui trovi l'uso consigliato.
+L'installazione è in [INSTALLAZIONE.md](../INSTALLAZIONE.md). Qui trovi l'uso consigliato.
 
 | Strumento | A cosa serve | Obbligatorio? | Chi lo usa |
 |---|---|---|---|
@@ -11,7 +11,7 @@ L'installazione è nella [guida per Windows](../GUIDA-WINDOWS.md). Qui trovi l'u
 ## Python
 
 - `eco` usa solo ciò che è già incluso in Python: non devi installare altri pacchetti con `pip`.
-- Se un tuo progetto ha bisogno di pacchetti Python, installali in un ambiente separato dentro la cartella del progetto, così non tocchi il resto del PC:
+- Se un tuo progetto ha bisogno di pacchetti Python, installali in un ambiente separato dentro la cartella del progetto, così non tocchi il resto del computer. Su Windows (su macOS e Linux usa `python3` e `.venv/bin/python`):
 
 ```powershell
 python -m venv .venv

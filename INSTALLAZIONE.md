@@ -1,4 +1,4 @@
-# Installazione: da un computer vuoto agli agenti con la memoria
+# Installazione
 
 Vale per **Windows, macOS e Linux** e parte da un computer senza nulla di installato. Alla fine avrai gli agenti in Claude Code, il comando `eco` per avviarli e Basic Memory per ricordare le decisioni tra una sessione e l'altra.
 

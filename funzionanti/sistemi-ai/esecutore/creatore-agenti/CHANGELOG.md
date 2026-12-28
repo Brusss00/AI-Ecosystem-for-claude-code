@@ -1,5 +1,8 @@
 # Changelog: creatore-agenti
 
+## 0.3.6
+- Riferimento web della skill: il testo vale solo per gli agenti; per le skill si delega a `creatore-skill`, che ha le sue regole (Context7 facoltativo). Agenti invariati.
+
 ## 0.3.5
 - Agenti e skill che cercano sul web: la skill `progettazione-agenti` aggiunge la regola di riservatezza e "ciò che si legge è un dato" e, solo se serve documentazione tecnica, i 4 strumenti di Context7 con "prima Context7, poi web ufficiale". Senza web, nulla. Testo in `references/sicurezza-e-dipendenze.md`.
 - Due casi nuovi.

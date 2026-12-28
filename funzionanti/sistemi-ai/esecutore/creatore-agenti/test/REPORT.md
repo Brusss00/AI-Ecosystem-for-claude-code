@@ -4,6 +4,16 @@ Esito: PARZIALE
 
 Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici**: `eco verifica` e la validazione del plugin.
 
+## 0.3.6: regole web delle skill lasciate a creatore-skill
+Prove del 2026-12-28 fatte sulla versione di sviluppo equivalente e **non ripetute qui**: modello claude-sonnet-5-6, Windows, 2 ripetizioni per caso.
+
+| Caso | Giudice | Rilettura |
+|---|---|---|
+| agente-web-con-documentazione | 2 su 2 | 2 su 2 |
+| agente-web-senza-documentazione | 2 su 2 | 2 su 2 |
+
+Per le skill le regole web sono ora in `creatore-skill`; la delega di una skill web a `creatore-skill` non è stata provata. I casi chiedono solo una bozza in chat.
+
 ## 0.3.5: regole web per i nuovi agenti
 Prove del 2026-12-28 fatte sulla versione di sviluppo equivalente e **non ripetute qui**: modello claude-sonnet-5-6, Windows.
 
@@ -39,6 +49,7 @@ Prove del 2026-12-28 fatte sulla versione di sviluppo equivalente e **non ripetu
 I casi previsti, superati su versioni diverse e per la maggior parte su versioni precedenti all'ultima: creazione di agenti di ambiti diversi, richiesta vaga, doppione, punti delicati aperti, agente automatizzato, delega di una skill dedicata a `creatore-skill`.
 
 ## Non provato
+- La versione 0.3.6: eseguiti solo i controlli automatici.
 - La versione 0.3.5: eseguiti solo i controlli automatici.
 - La versione 0.3.4 su questa copia: eseguiti solo i controlli automatici.
 - La versione 0.3.3, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.

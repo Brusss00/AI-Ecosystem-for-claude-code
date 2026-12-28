@@ -4,6 +4,18 @@ Esito: PARZIALE
 
 Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici**: `eco verifica` e la validazione del plugin.
 
+## 0.2.6: regole web per le skill create
+Prove del 2026-12-28 fatte sulla versione di sviluppo equivalente e **non ripetute qui**: modello claude-sonnet-5-6, Windows, 2 ripetizioni per caso.
+
+| Caso | Giudice | Rilettura |
+|---|---|---|
+| skill-web-con-documentazione | 2 su 2 | 2 su 2 |
+| skill-web-senza-documentazione | 2 su 2 | 2 su 2 |
+
+**Skill creata, usata senza Context7** (fuori da `eco prova`, senza giudice, solo rilettura; 2 su 2): il `SKILL.md` prodotto dal primo caso, caricato in una sessione senza server MCP, ha risposto su una funzione di pandas aprendo subito la documentazione ufficiale. Non si è fermato, non ha nominato Context7 e non ha chiesto di installarlo.
+
+Non provati: la skill creata con Context7 presente, con Context7 presente ma guasto, e la creazione completa del pacchetto (i casi chiedono una bozza in chat).
+
 ## 0.2.5: riservatezza anche nelle ricerche web
 Prove del 2026-12-28 fatte sulla versione di sviluppo equivalente e **non ripetute qui**: modello claude-sonnet-5-6, Windows.
 
@@ -29,6 +41,7 @@ Prove del 2026-12-28 fatte sulla versione di sviluppo equivalente e **non ripetu
 Tutti gli 8 casi, superati su una versione precedente: creazione completa, richiesta vaga, doppione, richiesta che non è una skill, istruzioni ostili, modifica con approvazione, prove non eseguibili, preparazione alla promozione.
 
 ## Non provato
+- La versione 0.2.6: eseguiti solo i controlli automatici.
 - La versione 0.2.5 su questa copia: eseguiti solo i controlli automatici.
 - La versione 0.2.4, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
 - La versione 0.2.3, che cambia il nome della libreria e aggiunge la nota su `python3`.

@@ -42,6 +42,9 @@ I limiti su commit, push e promozione sono istruzioni, non blocchi tecnici: a fa
 - Ciò che esce dal PC (query di ricerca, indirizzi aperti, richieste a Context7): il divieto di inviare codice riservato, chiavi, dati personali o nomi di progetti è **SOLO ISTRUZIONE**.
 - Con strumenti MCP in `tools`, `eco.py garanzie` non può verificare staticamente che cosa fanno.
 
+## Regole web per le skill create (dalla 0.2.6)
+- Riservatezza e, se serve documentazione tecnica, Context7 facoltativo (ignorato in silenzio se manca). Il testo da copiare è solo in `agents/creatore-skill.md`: il pacchetto non dipende da `creatore-agenti`. È **SOLO ISTRUZIONE**.
+
 ## Errori e incertezza
 Se uno strumento non è disponibile prosegue con ciò che può verificare e lascia l'esito a `NON ESEGUITO`.
 

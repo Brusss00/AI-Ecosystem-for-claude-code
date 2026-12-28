@@ -1,6 +1,6 @@
 {
   "name": "creatore-agenti",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "Crea, configura, verifica e mantiene agenti per Claude Code di qualsiasi ambito nella libreria AI-Ecosystem (for claude code). Usalo quando si vuole un nuovo agente o correggerne uno esistente.",
   "author": {
     "name": "AI-Ecosystem (for claude code)"

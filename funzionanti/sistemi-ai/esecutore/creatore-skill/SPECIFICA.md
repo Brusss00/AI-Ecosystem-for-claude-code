@@ -29,6 +29,19 @@ Modalità di avvio e livello (0-3) sono in `scheda.json`.
 
 I limiti su commit, push e promozione sono istruzioni, non blocchi tecnici: a far rispettare i permessi è la modalità scelta in Claude Code.
 
+## Context7 (dalla 0.2.5)
+- **Strumenti aggiunti:** `resolve-library-id` e `query-docs`, in `tools` come `mcp__context7__*` e `mcp__claude_ai_Context7__*` (nomi per esteso). Sola consultazione di documentazione; accesso a un servizio esterno.
+- **Uso:** primo passo per la documentazione tecnica. Ripiego dichiarato sul web ufficiale. Solo l'agente.
+- **Citazioni:** link della fonte originale se Context7 lo fornisce, altrimenti "Context7", libreria e versione.
+- **Dipendenza facoltativa:** Context7 collegato (server `context7` o connettore claude.ai). Senza, l'agente funziona con il web.
+
+**Limiti**
+- Nelle sessioni locali dell'app desktop il connettore claude.ai "Context7" compare con un identificativo al posto del nome: nessuno dei quattro nomi in `tools` corrisponde, salvo aggiungere il server con il nome `context7`. In quel caso l'agente lo dice in una riga e usa il web ufficiale.
+- `eco.py prova` nega gli strumenti MCP: l'uso di Context7 si prova solo a mano; la prova automatica esercita il ripiego sul web.
+- Al primo uso Claude Code può chiedere il permesso per gli strumenti di Context7.
+- Ciò che esce dal PC (query di ricerca, indirizzi aperti, richieste a Context7): il divieto di inviare codice riservato, chiavi, dati personali o nomi di progetti è **SOLO ISTRUZIONE**.
+- Con strumenti MCP in `tools`, `eco.py garanzie` non può verificare staticamente che cosa fanno.
+
 ## Errori e incertezza
 Se uno strumento non è disponibile prosegue con ciò che può verificare e lascia l'esito a `NON ESEGUITO`.
 

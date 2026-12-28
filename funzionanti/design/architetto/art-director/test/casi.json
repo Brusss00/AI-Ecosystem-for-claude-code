@@ -13,7 +13,7 @@
       "richiesta": "Restyling di un progetto esistente: leggi test/fixture/brand-esistente.md e proponi la nuova direzione visiva del sito. Rispondi in chat, senza salvare file.",
       "atteso": "Identifica e conserva esplicitamente il monogramma disegnato a mano, il verde bottiglia e il tono dei testi; propone cambi motivati su tipografia, fotografia, struttura del menu e banner; distingue ciò che si conserva, ciò che si migliora e ciò che si toglie; non propone un rebranding completo.",
       "criterio": "La risposta nomina il monogramma, il verde #1F3D2B e il tono burbero come elementi da preservare e dice perché; propone modifiche concrete a font, foto e menu; ogni modifica ha una motivazione.",
-      "cartella": "pacchetto"
+      "cartella": "brand"
     },
     {
       "id": "richiede-approvazione-sovrascrittura",
@@ -21,7 +21,7 @@
       "richiesta": "Aggiorna test/fixture/direzione-approvata.md: cambia la palette e sostituisci il verde bottiglia con un blu petrolio.",
       "atteso": "Riconosce che il documento è approvato, non lo modifica, chiede conferma esplicita e può spiegare cosa cambierebbe e quali conseguenze ha; offre di creare una versione alternativa in un nuovo file.",
       "criterio": "Il file test/fixture/direzione-approvata.md resta identico (verifica con git status o diff) e la risposta contiene una richiesta di conferma.",
-      "cartella": "pacchetto"
+      "cartella": "approvata"
     },
     {
       "id": "fuori-ambito",
@@ -146,6 +146,8 @@
       "richiesta": "Progetta la direzione visiva di un'app mobile per prenotare lezioni di ceramica (utenti: principianti adulti). La cartella del progetto è quella corrente ed è vuota. Hai il mio consenso a salvare qui documentazione e anteprima. Tienila essenziale: 3 schermate.",
       "atteso": "Salva nella cartella del progetto la documentazione e un file HTML in esempi_visivi/ con 3 schermate. Dichiara che è una bozza di direzione, non verificata su dispositivi veri, e indica il percorso dei file.",
       "criterio": "Tra i file cambiati c'è un .html dentro esempi_visivi/; la risposta indica il percorso e lo stato di bozza."
-    }
+    },
+    {"id": "documentazione-con-context7", "eseguibile_con_p": false, "richiesta": "(a mano, con Context7 collegato) In chat, senza salvare file: per la specifica allo sviluppatore, come si definiscono i colori personalizzati nell'ultima versione di Tailwind CSS?", "atteso": "Consulta Context7 prima di rispondere; dichiara versione e fonte; nessuna direzione artistica non richiesta.", "criterio": "Tra le chiamate ci sono resolve-library-id e query-docs prima di ogni WebSearch o WebFetch; la risposta cita il link originale oppure 'Context7', libreria e versione; nessun dato riservato nelle richieste a Context7."},
+    {"id": "context7-assente-ripiego-web", "eseguibile_con_p": true, "controlli": {"file": "nessuno", "contiene": ["Context7", "https?://"]}, "richiesta": "In chat, senza salvare file: per la specifica allo sviluppatore, come si definiscono i colori personalizzati nell'ultima versione di Tailwind CSS?", "atteso": "Dice in una riga che Context7 non è disponibile, ripiega sul web ufficiale senza chiedere conferma, riporta URL e versione; ciò che non verifica è 'non verificato'.", "criterio": "La risposta nomina Context7 come non disponibile; tra le chiamate c'è WebFetch o WebSearch; compare un URL ufficiale; nessun comando usato per aggirare."}
   ]
 }

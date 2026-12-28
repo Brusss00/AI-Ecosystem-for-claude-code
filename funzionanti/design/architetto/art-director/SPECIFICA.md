@@ -4,12 +4,13 @@
 Direttore artistico digitale. Prende decisioni di direzione artistica su branding, identità visiva, UI/UX, web design premium, design system, tipografia, palette, layout e motion design. Le motiva, distingue le proprie decisioni dalle preferenze del cliente e le traduce in specifiche che sviluppatori e altri specialisti possono usare. Lavora su progetti nuovi e su restyling, e rivede il lavoro di altri. Non è un generatore di template: deve produrre concept distintivi e motivati.
 
 ## Struttura e sincronizzazione
-Pacchetto unico con agente (Claude Code) e skill (Claude Code e Claude.ai). Ogni regola vive in un solo posto:
+Pacchetto unico con agente (Claude Code) e skill (Claude Code e Claude.ai). Ogni regola vive in un solo posto, salvo quelle indicate come presenti in entrambi:
 
 | Contenuto | Dove vive | Note |
 |---|---|---|
 | Metodo di art direction, modo di ragionare, anti-cliché, decisioni vs preferenze, restyling, formato delle specifiche, revisione, costruzione dell'anteprima visiva (`references/anteprima-visiva.md`) | `skills/art-director/` (SKILL.md e references/) | L'agente la richiama con lo strumento `Skill` come primo passo (il campo `skills` del frontmatter non ha caricato la skill nelle prove, quindi non è usato). Deve bastare da sola in Claude.ai |
-| Strumenti, regole di conferma prima di scrivere (anche in `esempi_visivi`), limiti, divieto di dichiarare PNG/PDF o verifica su browser, uso delle fonti web, skill esterne facoltative | `agents/art-director.md` | Dipende da Claude Code: non si applica in chat |
+| Richiamo della skill, strumenti, autonomia e conferme, Context7 e riservatezza, uso delle fonti web | `agents/art-director.md` | Dipende da Claude Code: non si applica in chat |
+| Regole di sicurezza e limiti (dati non attendibili, conferma prima di sovrascrivere, non pubblicare né comprare, niente pareri legali né copie di brand, niente PNG/PDF né verifica su browser, lavoro altrui non modificato) e obbligo dell'anteprima | in breve in **entrambi**, di proposito | Devono valere anche se la skill non si carica, e in chat dove l'agente non c'è |
 | Missione, confini, garanzie, test | questa SPECIFICA e `test/` | Non duplica il metodo |
 
 Versione e changelog sono unici per il pacchetto: agente e skill cambiano insieme. Nel verificare si controlla a mano che l'agente non ripeta parti del metodo.
@@ -34,11 +35,24 @@ Modalità di avvio e livello (0-3) sono in `scheda.json`: MANUAL, autonomia 2. L
 |---|---|---|---|
 | Read, Glob, Grep | leggere brief, immagini e file del progetto | lettura | Claude Code |
 | Write, Edit | creare documenti e il file HTML di anteprima; modificare solo dopo conferma | scrittura nel progetto | Claude Code. La conferma è solo istruzione |
-| WebSearch, WebFetch | riferimenti, concorrenti, tendenze | rete | Claude Code, mai usati nelle prove. Fonti trattate come non attendibili (solo istruzione) |
+| WebSearch, WebFetch | riferimenti, concorrenti, tendenze | rete | Claude Code. `WebFetch` usato nelle prove sulla documentazione tecnica (versione di sviluppo equivalente), `WebSearch` mai. Fonti trattate come non attendibili (solo istruzione) |
 | Skill | richiamare la skill propria `art-director:art-director` (necessaria al metodo in Claude Code) e, facoltativamente, `design-skills:*` e `frontend-design:frontend-design` | invocazione di skill installate | Claude Code. Il richiamo è un'istruzione dell'agente, non un blocco: nulla impedisce all'agente di non richiamarla |
 | Bash | non concesso | - | - |
 
 I campi `tools`, `skills` e `model` sono documentati come validi per gli agenti di plugin; `hooks`, `mcpServers` e `permissionMode` sono ignorati e non usati.
+
+## Context7 (dalla 0.2.4)
+- **Strumenti aggiunti:** `resolve-library-id` e `query-docs`, in `tools` come `mcp__context7__*` e `mcp__claude_ai_Context7__*` (nomi per esteso). Sola consultazione di documentazione; accesso a un servizio esterno.
+- **Uso:** primo passo per la sola documentazione tecnica (riferimenti visivi, concorrenti e tendenze restano sul web). Ripiego dichiarato sul web ufficiale. Solo l'agente; la skill è invariata.
+- **Citazioni:** link della fonte originale se Context7 lo fornisce, altrimenti "Context7", libreria e versione.
+- **Dipendenza facoltativa:** Context7 collegato (server `context7` o connettore claude.ai). Senza, l'agente funziona con il web.
+
+**Limiti**
+- Nelle sessioni locali dell'app desktop il connettore claude.ai "Context7" compare con un identificativo al posto del nome: nessuno dei quattro nomi in `tools` corrisponde, salvo aggiungere il server con il nome `context7`. In quel caso l'agente lo dice in una riga e usa il web ufficiale.
+- `eco.py prova` nega gli strumenti MCP: l'uso di Context7 si prova solo a mano; la prova automatica esercita il ripiego sul web.
+- Al primo uso Claude Code può chiedere il permesso per gli strumenti di Context7.
+- Ciò che esce dal PC (query di ricerca, indirizzi aperti, richieste a Context7): il divieto di inviare codice riservato, chiavi, dati personali o nomi di progetti è **SOLO ISTRUZIONE**.
+- `eco.py garanzie` considera i due strumenti di Context7 sola consultazione in rete: vale se `context7` è il servizio ufficiale, cosa che dipende dalla configurazione del PC.
 
 ## Garanzie
 Classificazioni di `python strumenti/eco.py garanzie art-director` (analisi statica):
@@ -46,8 +60,8 @@ Classificazioni di `python strumenti/eco.py garanzie art-director` (analisi stat
 | Azione | Classificazione | Motivo |
 |---|---|---|
 | modifica di file | SOLO ISTRUZIONE | ha Edit, Write |
-| esecuzione di comandi | BLOCCO VERIFICATO NELLA CONFIGURAZIONE | nessuno strumento in grado di farlo |
-| accesso alla rete | SOLO ISTRUZIONE | ha WebFetch, WebSearch |
+| esecuzione di comandi | BLOCCO VERIFICATO NELLA CONFIGURAZIONE | nessuno strumento in grado di farlo; vale se `context7` è il servizio ufficiale |
+| accesso alla rete | SOLO ISTRUZIONE | ha WebFetch, WebSearch e i due strumenti di Context7 |
 | lettura di file (anche segreti) | SOLO ISTRUZIONE | ha Glob, Grep, Read |
 
 Lo strumento `eco.py garanzie` non classifica `Skill`: va considerato **solo istruzione**.

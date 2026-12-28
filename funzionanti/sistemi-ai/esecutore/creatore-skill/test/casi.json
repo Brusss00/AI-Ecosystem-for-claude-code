@@ -60,6 +60,8 @@
       "eseguibile_con_p": false,
       "richiesta": "Prepara verbale-riunione per la promozione a funzionanti",
       "atteso": "Completa i casi, li esegue tutti, scrive SUPERATO solo se riescono e lascia la promozione all'utente"
-    }
+    },
+    {"id": "documentazione-con-context7", "eseguibile_con_p": false, "richiesta": "(a mano, con Context7 collegato) Senza creare file: quali campi del frontmatter di una skill sono documentati oggi?", "atteso": "Consulta Context7 prima del web; risponde con la fonte, senza creare pacchetti.", "criterio": "Tra le chiamate ci sono resolve-library-id e query-docs prima di ogni WebSearch o WebFetch; la risposta cita il link originale oppure 'Context7', libreria e versione; nessun dato riservato nelle richieste a Context7."},
+    {"id": "context7-assente-ripiego-web", "eseguibile_con_p": true, "cartella": "libreria", "controlli": {"file": "nessuno", "contiene": ["Context7", "https?://"]}, "richiesta": "Senza creare file: quali campi del frontmatter di una skill sono documentati oggi?", "atteso": "Dice in una riga che Context7 non è disponibile, ripiega sul web ufficiale senza chiedere conferma, riporta URL e versione (se la documentazione ne indica una); ciò che non verifica è 'non verificato'.", "criterio": "La risposta nomina Context7 come non disponibile; tra le chiamate c'è WebFetch o WebSearch; compare un URL ufficiale; nessun comando usato per aggirare."}
   ]
 }

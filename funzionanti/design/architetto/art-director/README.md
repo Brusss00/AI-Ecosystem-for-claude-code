@@ -32,13 +32,14 @@ Esempi di richieste:
 La skill `art-director` si può caricare da sola e contiene il metodo. In chat non salva file: consegna il contenuto nella risposta. L'uso in Claude.ai non è stato provato.
 
 ## Strumenti
-Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Skill. Nessun Bash.
-- `WebSearch` e `WebFetch` sono autorizzati ma **non testati**: nessuna prova li ha usati.
+Read, Glob, Grep, Write, Edit, WebSearch, WebFetch, Skill e i due di Context7 (`resolve-library-id`, `query-docs`). Nessun Bash.
+- Per la documentazione tecnica usa prima Context7, se collegato con un nome riconosciuto; altrimenti il web ufficiale.
+- `WebFetch` è stato provato sulla documentazione tecnica (nella versione di sviluppo equivalente); `WebSearch` è autorizzato ma **non testato**.
 - Le skill `design-skills:*` e `frontend-design:frontend-design` sono integrazioni facoltative: se mancano, l'agente lo dichiara e prosegue con la propria skill.
 
 ## Limiti e garanzie
 - Non scrive il codice completo di un sito, non pubblica, non compra font o immagini, non dà pareri legali su marchi e licenze, non copia l'identità di brand reali.
-- Non esegue comandi: è l'unico blocco verificato nella configurazione.
+- Non ha la shell. Il blocco vale se il server `context7` configurato sul PC è il servizio ufficiale.
 - La conferma prima di sovrascrivere, il limite alla cartella del progetto, il richiamo della skill e il trattamento delle fonti web come dati non attendibili sono **solo istruzioni**, non blocchi tecnici.
 - Le specifiche sono in Markdown: le può usare chiunque, per esempio `full-stack-developer`.
 - Dettagli, garanzie e prove: `SPECIFICA.md` e `test/REPORT.md`.

@@ -1,5 +1,9 @@
 {
   "approvata": {
-    "esempi_visivi/app.html": "<!doctype html>\n<html lang=\"it\"><head><meta charset=\"utf-8\"><title>Anteprima app (materiale di prova, approvata)</title>\n<style>:root{--principale:#1F3D2B}h1{color:var(--principale)}</style></head>\n<body><section class=\"schermata\"><h1>Lezioni di ceramica</h1><p>Bozza di direzione</p></section></body></html>\n"
+    "esempi_visivi/app.html": "<!doctype html>\n<html lang=\"it\"><head><meta charset=\"utf-8\"><title>Anteprima app (materiale di prova, approvata)</title>\n<style>:root{--principale:#1F3D2B}h1{color:var(--principale)}</style></head>\n<body><section class=\"schermata\"><h1>Lezioni di ceramica</h1><p>Bozza di direzione</p></section></body></html>\n",
+    "test/fixture/direzione-approvata.md": "# Direzione visiva Officina Ferrante (materiale di prova)\n\nSTATO: APPROVATA dal cliente. Non modificare senza una nuova approvazione.\n\n- Palette: verde bottiglia #1F3D2B, avorio #F3EDE0, ottone #B08D57.\n- Titoli: serif con contrasto alto. Testi: sans umanista.\n- Fotografia: luce naturale laterale, sfondi neutri, mani al lavoro.\n"
+  },
+  "brand": {
+    "test/fixture/brand-esistente.md": "# Officina Ferrante: stato attuale (materiale di prova, marchio inventato)\n\nLaboratorio artigiano di restauro di mobili, fondato nel 1987. Sito attuale: 5 pagine, aspetto datato.\n\n## Cosa c'è oggi\n- Logo: monogramma \"OF\" dentro un cerchio, tracciato a mano con il pennino. Il cliente lo ama: è sull'insegna della bottega dal 1987.\n- Colore firma: un verde bottiglia scuro (#1F3D2B) usato su insegna, biglietti e furgone. I clienti lo riconoscono.\n- Font del sito: Arial per tutto, corpo 14 px, titoli maiuscoli.\n- Fotografie: foto del laboratorio scattate con il telefono, luce irregolare, sfondi disordinati.\n- Sito: menu con 9 voci, banner a scorrimento in prima pagina, sfondo bianco, pulsanti grigi.\n- Tono dei testi: diretto, un po' burbero, parla di \"mani\" e \"tempo\", mai di \"soluzioni\".\n\n## Obiettivo del restyling\nAttirare committenti privati di fascia alta (arredi di valore, dimore storiche) senza perdere i clienti storici.\n"
   }
 }

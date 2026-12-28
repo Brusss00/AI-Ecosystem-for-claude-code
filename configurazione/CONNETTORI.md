@@ -6,7 +6,7 @@ L'installazione è in [INSTALLAZIONE.md](../INSTALLAZIONE.md). Qui trovi l'uso c
 |---|---|---|---|
 | **Python** 3.9 o successivo | Fa funzionare il comando `eco` | Sì, per `eco`. No, se installi gli agenti dal marketplace | `eco`, `creatore-agenti`, `creatore-skill` |
 | **Basic Memory** | Conserva decisioni e risultati tra una sessione e l'altra | No, ma consigliato | Solo `project-director` e le normali sessioni di Claude Code |
-| **Context7** | Fornisce documentazione aggiornata delle librerie di programmazione | No, utile se scrivi codice | Solo le normali sessioni di Claude Code |
+| **Context7** | Fornisce documentazione aggiornata delle librerie di programmazione | No, ma consigliato | I 5 agenti che usano il web e le normali sessioni di Claude Code |
 
 ## Python
 
@@ -47,13 +47,20 @@ python -m venv .venv
 
 ## Context7
 
-Gli 8 agenti hanno un elenco chiuso di strumenti e **Context7 non ne fa parte**: `full-stack-developer` consulta la documentazione ufficiale sul web. Context7 è utile nelle normali sessioni di Claude Code, avviate con `claude`:
+**Come si collega agli agenti.** `full-stack-developer`, `ricercatore`, `art-director`, `creatore-agenti` e `creatore-skill` hanno gli strumenti di Context7. Per la documentazione tecnica (librerie, framework, API, strumenti) partono da lì; se Context7 non è collegato o non basta, lo dicono e passano alle fonti ufficiali sul web. Per notizie, norme, prezzi e riferimenti visivi usano direttamente il web: Context7 non è un motore di ricerca. Gli altri tre agenti non usano né Context7 né il web.
+
+**Il nome conta.** Gli agenti riconoscono Context7 in due casi:
+
+1. l'hai aggiunto con il nome esatto `context7`, come al [passo 10 dell'installazione](../INSTALLAZIONE.md#10-context7-documentazione-aggiornata-per-chi-scrive-codice);
+2. usi Claude Code nel terminale e nel tuo account claude.ai c'è il connettore chiamato `Context7`.
+
+Nell'app desktop il connettore di claude.ai può comparire con un codice al posto del nome: in quel caso gli agenti non lo vedono e usano il web. Per evitarlo, fai il passo 10.
+
+Al primo uso Claude Code può chiederti il permesso di usare gli strumenti di Context7: leggi la richiesta e accetta.
+
+Context7 è utile anche nelle normali sessioni di Claude Code, avviate con `claude`:
 
 > Usa Context7 per leggere come si gestiscono i moduli nella versione di React di questo progetto.
-
-Per farlo lavorare insieme a un agente installato dal marketplace:
-
-> Cerca con Context7 la documentazione che serve per questa modifica, poi passa a full-stack-developer il lavoro con le informazioni trovate.
 
 - Indica nome e versione della libreria: la risposta è più precisa.
 - La ricerca viene inviata a un servizio esterno: non scriverci codice riservato, chiavi o dati personali.

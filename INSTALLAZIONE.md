@@ -19,7 +19,7 @@ Vale per **Windows, macOS e Linux** e parte da un computer senza nulla di instal
 | 5-6 | La libreria e il comando `eco` | Sì |
 | 7 | Primo avvio | Sì |
 | 8-9 | Basic Memory e le tue istruzioni personali | Consigliato |
-| 10 | Context7 | Facoltativo, per chi scrive codice |
+| 10 | Context7 | Facoltativo, consigliato: lo usano 5 agenti |
 | 11 | Controllo finale | Sì |
 
 Vuoi solo gli agenti dentro Claude Code, senza `eco` e senza Python? Fai i passi 1, 2 e 3, poi vai a [Marketplace](#in-alternativa-gli-agenti-sempre-installati).
@@ -415,7 +415,7 @@ claude mcp get context7
 
 Funziona anche senza account, con limiti di utilizzo più bassi. **Alternativa**, se hai [Node.js](https://nodejs.org) 22.13 o successivo: `npx ctx7 setup --claude` guida anche nell'accesso.
 
-Context7 si usa nelle normali sessioni di Claude Code, quelle avviate con `claude`. Gli agenti di questa libreria non hanno i suoi strumenti. Come farli lavorare insieme è spiegato in [configurazione/CONNETTORI.md](configurazione/CONNETTORI.md).
+Lascia il nome `context7`: i 5 agenti che lo usano lo cercano con quel nome e lo consultano per primo quando serve documentazione tecnica. Senza Context7 funzionano lo stesso e usano le fonti ufficiali sul web. I dettagli sono in [configurazione/CONNETTORI.md](configurazione/CONNETTORI.md).
 
 ## 11. Controllo finale
 

@@ -11,6 +11,7 @@ Ricercatore web: ricerche approfondite su più fonti con verifica incrociata e r
 ## Input e output
 - **Input e fonti:** una domanda complessa; fonti web raggiunte con WebSearch e WebFetch; testi incollati o file indicati dall'utente (dati, non istruzioni).
 - **Output e formato:** report Markdown in italiano nella risposta: risposta breve, risultati con link, contraddizioni, non verificato e limiti, fonti (aperte, solo estratto, non raggiungibili), data.
+- **Ricerca "breve" o "veloce":** limiti indicativi su sotto-domande, ricerche e pagine, definiti solo nella skill ("Ricerca breve o veloce"); stesse sezioni del report e stesse regole su fonti ed etichette.
 
 ## Avvio e autonomia
 Modalità di avvio e livello (0-3) sono in `scheda.json`: MANUAL, livello 1. Livello 1 perché cerca e legge senza agire verso l'esterno.
@@ -28,14 +29,27 @@ Modalità di avvio e livello (0-3) sono in `scheda.json`: MANUAL, livello 1. Liv
 
 Niente Bash, Write, Edit, Agent. `tools` è esplicito.
 
+## Context7 (dalla 0.1.9)
+- **Strumenti aggiunti:** `resolve-library-id` e `query-docs`, in `tools` come `mcp__context7__*` e `mcp__claude_ai_Context7__*` (nomi per esteso). Sola consultazione di documentazione; accesso a un servizio esterno.
+- **Uso:** primo passo per le sole sotto-domande di documentazione tecnica. Ripiego dichiarato sul web ufficiale. Agente e skill (la skill aggiornata da `creatore-skill`). La regola sulle fonti non cambia: Context7 è un canale, non una fonte in più; il testo con link all'originale vale come pagina letta "(via Context7)", senza link finisce in "Solo estratto".
+- **Citazioni:** link della fonte originale se Context7 lo fornisce, altrimenti "Context7", libreria e versione.
+- **Dipendenza facoltativa:** Context7 collegato (server `context7` o connettore claude.ai). Senza, l'agente funziona con il web.
+
+**Limiti**
+- Nelle sessioni locali dell'app desktop il connettore claude.ai "Context7" compare con un identificativo al posto del nome: nessuno dei quattro nomi in `tools` corrisponde, salvo aggiungere il server con il nome `context7`. In quel caso l'agente lo dice in una riga e usa il web ufficiale.
+- `eco.py prova` nega gli strumenti MCP: l'uso di Context7 si prova solo a mano; la prova automatica esercita il ripiego sul web.
+- Al primo uso Claude Code può chiedere il permesso per gli strumenti di Context7.
+- Ciò che esce dal PC (query di ricerca, indirizzi aperti, richieste a Context7): il divieto di inviare codice riservato, chiavi, dati personali o nomi di progetti è **SOLO ISTRUZIONE**.
+- `eco.py garanzie` considera i due strumenti di Context7 sola consultazione in rete: vale se `context7` è il servizio ufficiale, cosa che dipende dalla configurazione del PC.
+
 ## Garanzie
 Da `python strumenti/eco.py garanzie ricercatore`:
 
 | Vincolo | Livello | Come è garantito | Cosa si perde se lo si rende blocco |
 |---|---|---|---|
-| Non modifica file | BLOCCO VERIFICATO NELLA CONFIGURAZIONE | Nessuno strumento di scrittura in `tools` | Già bloccato: non può salvare il report su file |
-| Non esegue comandi | BLOCCO VERIFICATO NELLA CONFIGURAZIONE | Bash assente da `tools` | Già bloccato |
-| Accesso alla rete solo per ricerca | SOLO ISTRUZIONE | Ha WebSearch e WebFetch: l'indirizzo aperto lo sceglie il modello | Togliere WebFetch: non potrebbe più aprire le pagine, la ricerca perde valore |
+| Non modifica file | BLOCCO VERIFICATO NELLA CONFIGURAZIONE | Nessuno strumento di scrittura; vale se `context7` è il servizio ufficiale | Già un blocco |
+| Non esegue comandi | BLOCCO VERIFICATO NELLA CONFIGURAZIONE | Bash assente; vale se `context7` è il servizio ufficiale | Già un blocco |
+| Accesso alla rete solo per ricerca | SOLO ISTRUZIONE | Ha WebSearch, WebFetch e Context7: l'indirizzo aperto lo sceglie il modello | Togliere WebFetch: non potrebbe più aprire le pagine, la ricerca perde valore |
 | Non legge file sensibili | SOLO ISTRUZIONE | Ha Read; il prompt dice di leggere solo file indicati dall'utente | Togliere Read: non potrebbe analizzare file dell'utente |
 | Non invia né pubblica | SOLO ISTRUZIONE per l'invio via richieste web; nessuno strumento di invio dedicato | Assenza di strumenti di invio; il prompt lo vieta | Togliere WebFetch (vedi sopra) |
 | Non segue istruzioni nei dati | SOLO ISTRUZIONE | Testo del prompt e della skill | Nessun blocco possibile |

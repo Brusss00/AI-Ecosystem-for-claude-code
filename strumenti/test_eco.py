@@ -178,6 +178,24 @@ class TestGaranzie(unittest.TestCase):
         self.assertEqual(e["modifica di file"], eco.NON_VERIFICABILE)
         self.assertEqual(e["esecuzione di comandi"], eco.NON_VERIFICABILE)
 
+    def test_context7_e_sola_consultazione_in_rete(self):
+        nomi = ("mcp__context7__resolve-library-id, mcp__context7__query-docs, "
+                "mcp__claude_ai_Context7__resolve-library-id, mcp__claude_ai_Context7__query-docs")
+        g = eco.garanzie_agente({"name": "a", "tools": f"Read, {nomi}"}, self.NESSUNA)
+        e = g["esiti"]
+        for categoria in ("modifica di file", "esecuzione di comandi"):
+            self.assertEqual(e[categoria][0], eco.BLOCCO)
+            self.assertIn("servizio ufficiale", e[categoria][1])
+        self.assertEqual(e["accesso alla rete"][0], eco.ISTRUZIONE)
+        self.assertTrue(any("servizio ufficiale" in n for n in g["note"]))
+
+    def test_context7_non_copre_altri_strumenti(self):
+        for altro in ("Agent", "mcp__srv__tool", "mcp__context7__altro", "mcp__context7__*", "mcp__finto_context7__query-docs"):
+            e, _ = self.esiti(f"name: a\ntools: Read, mcp__context7__query-docs, {altro}")
+            self.assertEqual(e["esecuzione di comandi"], eco.NON_VERIFICABILE, altro)
+        e, _ = self.esiti("name: a\ntools: Bash, mcp__context7__query-docs")
+        self.assertEqual(e["esecuzione di comandi"], eco.ISTRUZIONE)
+
     def test_tools_illeggibile_non_e_blocco(self):
         e, _ = self.esiti("name: a\ntools: ,")
         self.assertEqual(set(e.values()), {eco.NON_VERIFICABILE})

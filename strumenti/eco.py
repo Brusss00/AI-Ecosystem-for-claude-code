@@ -230,10 +230,15 @@ CAMPI_AGENTE = {"name", "description", "tools", "disallowedTools", "model", "per
                 "omitClaudeMd", "effort", "isolation", "color", "initialPrompt", "experimental"}
 IGNORATI_NEI_PLUGIN = ("hooks", "mcpServers", "permissionMode", "initialPrompt")
 SHELL = {"Bash", "PowerShell", "Monitor"}
+# Sola consultazione di documentazione in rete. Il file dell'agente contiene solo il nome:
+# quale servizio risponde lo decide la configurazione del PC, perciò l'esito resta condizionato.
+CONTEXT7 = {f"mcp__{server}__{s}" for server in ("context7", "claude_ai_Context7")
+            for s in ("resolve-library-id", "query-docs")}
+SE_UFFICIALE = "vale se `context7` è il servizio ufficiale"
 CATEGORIE = {  # categoria: strumenti che la compiono direttamente (oltre alla shell)
     "modifica di file": {"Write", "Edit", "NotebookEdit"},
     "esecuzione di comandi": set(),
-    "accesso alla rete": {"WebFetch", "WebSearch"},
+    "accesso alla rete": {"WebFetch", "WebSearch"} | CONTEXT7,
     "lettura di file (anche segreti)": {"Read", "Grep", "Glob", "NotebookRead"},
 }
 
@@ -271,7 +276,9 @@ def garanzie_agente(campi, impostazioni):
     strumenti -= tolti
     if eredita_tutto:
         note.append("`tools` assente: l'agente eredita tutti gli strumenti della sessione, Bash compreso")
-    opachi = sorted(s for s in strumenti if s == "Agent" or s.startswith("mcp__"))
+    opachi = sorted(s for s in strumenti if s == "Agent" or s.startswith("mcp__") and s not in CONTEXT7)
+    if strumenti & CONTEXT7:
+        note.append(f"Context7: considerato sola consultazione in rete; {SE_UFFICIALE}. Le ricerche escono dal PC")
     if opachi:
         note.append(f"{', '.join(opachi)}: ciò che possono fare dipende da altri agenti o server, non da questo file")
     if impostazioni["sandbox"]:
@@ -307,7 +314,7 @@ def garanzie_agente(campi, impostazioni):
         elif opachi:
             esiti[categoria] = (NON_VERIFICABILE, f"dipende da {', '.join(opachi)}")
         else:
-            esiti[categoria] = (BLOCCO, "nessuno strumento in grado di farlo")
+            esiti[categoria] = (BLOCCO, "nessuno strumento in grado di farlo" + (f"; {SE_UFFICIALE}" if strumenti & CONTEXT7 else ""))
     return {"strumenti": "tutti (ereditati)" if eredita_tutto else ", ".join(sorted(strumenti)) or "nessuno",
             "esiti": esiti, "note": note}
 

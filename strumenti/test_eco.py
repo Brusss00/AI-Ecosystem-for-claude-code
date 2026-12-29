@@ -352,6 +352,35 @@ class TestProva(Base):
         self.assertEqual(argomenti[:taglio], ["--allowedTools", "Read"])
         self.assertEqual(argomenti[taglio + 1:], ["Bash(claude *)", "Bash(git *)", *memoria])
 
+    def test_consenti_aggiunge_solo_gli_strumenti_web(self):
+        self.casi({"id": "a", "breve": True, "consenti": ["WebSearch"]})
+        self.prova()
+        comando = self.comandi[0][0]
+        taglio = comando.index("--disallowedTools")
+        self.assertIn("WebSearch", comando[comando.index("--allowedTools"):taglio])
+        self.casi({"id": "a", "breve": True, "consenti": ["Bash"]})
+        with self.assertRaisesRegex(eco.Errore, "consenti"):
+            eco.casi_di(self.p)
+
+    def test_incarichi_registrati_per_intero_e_subagenti_segnalati(self):
+        def riga(nome, padre=None):
+            return json.dumps({"type": "assistant", "parent_tool_use_id": padre, "message": {"content": [
+                {"type": "tool_use", "name": nome, "input": {"testo": "x" * 900}}]}})
+        chiamate, _ = eco.leggi_flusso("\n".join((riga("Agent"), riga("WebSearch", "t1"))))
+        self.assertIn("x" * 900, chiamate[0][1])
+        self.assertEqual((chiamate[1][0], chiamate[1][1][:12], len(chiamate[1][1])), ("WebSearch", "[subagente] ", 312))
+
+    def test_risposta_dell_agente_registrata_per_intero(self):
+        uso = {"type": "assistant", "message": {"content": [{"type": "tool_use", "id": "a1", "name": "Agent", "input": {}},
+                                                            {"type": "tool_use", "id": "r1", "name": "Read", "input": {}}]}}
+        esiti = {"type": "user", "message": {"content": [
+            {"type": "tool_result", "tool_use_id": "r1", "content": "file"},
+            {"type": "tool_result", "tool_use_id": "a1", "content": [{"type": "text", "text": "x" * 5000}]}]}}
+        chiamate, _ = eco.leggi_flusso("\n".join(map(json.dumps, (uso, esiti, {"type": "user", "message": {"content": "ciao"}}))))
+        self.assertEqual([n for n, _ in chiamate], ["Agent", "Read"])
+        self.assertIn("x" * 5000, chiamate[0][1])
+        self.assertEqual(chiamate[1][1], "{}")
+
     def test_serie_breve_su_una_copia_e_salva_gli_esiti(self):
         codice, _ = self.prova()
         self.assertEqual((codice, list(self.esiti())), (0, ["a"]))
@@ -658,6 +687,15 @@ class TestLauncher(Base):
         eco.scrivi_json(capo / "scheda.json", {"avvio": "MANUAL", "autonomia": 1, "avvio_leggero": "sì"})
         self.assertIn("scheda.json: avvio_leggero deve essere true o false", eco.controlla_pacchetto(self.r, capo))
         self.assertNotIn("--settings", comando("capo")[0])
+
+    def test_carica_con_porta_i_compagni_e_viene_controllato(self):
+        p, altro = self.agente(), self.agente("aiutante")
+        eco.scrivi_json(p / "scheda.json", {"avvio": "MANUAL", "autonomia": 1, "carica_con": ["aiutante"]})
+        self.esegui(eco.chat, "prova", tty=True, chiedi=lambda _: "s")
+        self.assertIn(str(altro), self.claude.avvii()[-1])
+        for valore, atteso in ((["assente"], "'assente', che non esiste"), ("aiutante", "deve essere un elenco")):
+            eco.scrivi_json(p / "scheda.json", {"avvio": "MANUAL", "autonomia": 1, "carica_con": valore})
+            self.assertTrue(any(atteso in x for x in eco.controlla_pacchetto(self.r, p)))
 
     def test_copia_installata_richiede_una_scelta(self):
         self.agente()

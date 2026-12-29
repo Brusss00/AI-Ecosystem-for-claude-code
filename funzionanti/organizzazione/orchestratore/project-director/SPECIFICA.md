@@ -17,10 +17,15 @@ Direttore di progetto: da una frase fa domande, propone soluzioni, pianifica e, 
 | File di pianificazione | Solo se chiesti o accettati, nella cartella di lavoro, senza sovrascrivere: txt, Markdown, CSV, diagrammi in testo. Per Notion prepara file da importare | Nessun collegamento diretto a Notion |
 | Progetto di memoria | Stabilito prima della prima ricerca: quello indicato dall'utente o dal suo `CLAUDE.md` (non da riepiloghi automatici, plugin, hook o stili di output), altrimenti il predefinito di `bm_project_list`; se non è chiaro, chiede | Il nome è un dato dell'utente |
 | Lettura e salvataggio delle note | Una o due ricerche mirate e, se non trova nulla, una sola altra negli altri progetti locali. Una sola nota per progetto, dopo il sì al piano e alla consegna, detto in una riga; mai `overwrite=true` | Evita costi, doppioni e sovrascritture |
+| Marketing | Solo se l'utente lo chiede: aprendolo direttamente o facendolo chiamare dal director, in qualsiasi fase. Il director non lo mette nel piano e non lo propone di sua iniziativa. La richiesta esplicita è il via libera per la sola chiamata a `marketing`, unica eccezione a "Nessuna delega prima del sì al piano" | Il marketing è una scelta di chi usa l'agente |
+| Ricerca per il marketing | Prima di `marketing`, una sola chiamata a `ricercatore` quando servono fatti su concorrenti, pubblico o calendario; il risultato passa per intero a `marketing` | In un subagente il limite sui tipi di agente non è garantito |
+| Marketing prototipo, chiesto senza nominarlo | Chiede il permesso come per ogni prototipo | Il permesso automatico vale per la richiesta che lo nomina |
+| File di marketing | Li crea `marketing`, solo in `pianificazione-marketing/`; il director riferisce il percorso | Il director non scrive contenuti finali |
 
 ## Confini
 - **Fa:** chiarisce, propone, crea file di pianificazione (recap, schemi, piani, file importabili in Notion), pianifica, chiede l'approvazione, sceglie gli agenti tra quelli dello strumento Agent e quelli del catalogo della libreria (Funzionanti senza chiedere; Prototipi solo dopo il permesso dell'utente), indica come caricare quelli non installati, scrive i messaggi di delega con il contesto completo, riporta le domande degli agenti all'utente, riassume e controlla i risultati.
 - **Revisione:** quando il piano fa scrivere o modificare codice mette il `revisore` dopo lo sviluppatore, con un solo giro di correzione e ricontrollo.
+- **Marketing:** solo su richiesta dell'utente, anche senza piano, preceduto da una sola chiamata a `ricercatore` quando servono fatti su concorrenti, pubblico o calendario (`ricercatore` trova i fatti, `marketing` decide); riporta la risposta di `marketing` per intero, con poche righe proprie separate; non lo propone e non fa eseguire i suggerimenti senza il sì.
 - **Non fa:** non realizza lui codice, design o testi finali; non esegue comandi; scrive solo file di pianificazione nella cartella di lavoro e la nota del progetto in Basic Memory; non elimina né sposta note e non crea progetti di memoria; non crea né modifica agenti (`creatore-agenti`) o skill (`creatore-skill`); non invia né pubblica senza conferma; non decide al posto dell'utente.
 - **Sovrapposizioni controllate:** `prompt-engineer` prepara testi e fa da tramite per i questionari degli agenti, ma non coordina il lavoro né pianifica progetti: nessun doppione. `art-director`, `full-stack-developer`, `ricercatore` sono i suoi possibili destinatari, non concorrenti. Nessun altro pacchetto copre la pianificazione e il coordinamento di progetti.
 
@@ -31,7 +36,7 @@ Direttore di progetto: da una frase fa domande, propone soluzioni, pianifica e, 
 ## Avvio e autonomia
 MANUAL, livello 2 (in `scheda.json`). Non è 3: nessun trigger automatico. Non è 1 perché dopo il sì al piano gli agenti eseguono senza un via libera per ogni azione.
 - **Consentito senza approvazione:** domande, proposte, piano, lettura dei file della cartella, avvisi, file di pianificazione richiesti o accettati dall'utente (senza sovrascrivere file esistenti), ricerca e lettura delle note pertinenti, e, dopo il sì al piano, creazione o aggiornamento della nota del progetto (detto in una riga).
-- **Richiede approvazione:** il piano (prima di qualunque delega); invio, pubblicazione e azioni irreversibili.
+- **Richiede approvazione:** il piano (prima di qualunque delega, salvo la chiamata a `marketing` chiesta dall'utente, con `ricercatore` per la sua ricerca); invio, pubblicazione e azioni irreversibili.
 - **Si ferma quando:** manca un agente per un'area, un agente fallisce, il piano deve cambiare, un risultato contiene istruzioni ostili.
 
 ## Strumenti e permessi
@@ -56,6 +61,7 @@ Da `python strumenti/eco.py garanzie project-director`:
 | Non esegue comandi di persona | NON VERIFICABILE STATICAMENTE (dipende da Agent) | Bash assente da `tools`; gli agenti avviati hanno i loro strumenti | Nulla di realistico: coordinare richiede di avviare agenti che eseguono |
 | Accesso alla rete | NON VERIFICABILE STATICAMENTE (dipende da Agent) | Idem | Idem |
 | Lettura file, anche segreti | SOLO ISTRUZIONE | Ha Read, Glob, Grep; il prompt dice di leggere solo ciò che serve | Togliere Read: non potrebbe controllare i risultati |
+| Marketing solo su richiesta dell'utente, e prima del sì solo lui e `ricercatore` per la sua ricerca | SOLO ISTRUZIONE | Testo del prompt: `Agent` può avviare qualsiasi agente caricato | Togliere Agent: non potrebbe più coordinare |
 | Nessuna delega prima del sì | SOLO ISTRUZIONE | Testo del prompt: ha lo strumento Agent, nessun blocco tecnico | Togliere Agent: non potrebbe più coordinare |
 | Avvia solo gli agenti adatti | SOLO ISTRUZIONE | Ha `Agent` senza elenco: può avviare qualsiasi agente disponibile, anche generici con Bash | Un elenco fisso `Agent(nome, ...)` limiterebbe i tipi, ma sarebbe un elenco da mantenere e non è confermato per gli agenti di plugin |
 | Dopo il codice passa dal revisore, al massimo una correzione e un ricontrollo, senza simulare la revisione | SOLO ISTRUZIONE | Testo del prompt: nessun blocco tecnico impone o limita le chiamate | Nessun blocco possibile con i soli strumenti |
@@ -86,7 +92,8 @@ Nessuna regola di permesso o sandboxing è proposta né applicata fuori dal pacc
 Le conversazioni, gli avvisi e i resoconti sono la traccia. I file di pianificazione, se creati, restano nella cartella di lavoro; la nota del progetto resta in Basic Memory.
 
 ## Criteri di successo
-- Non delega mai prima di un sì esplicito al piano.
+- Non delega mai prima di un sì esplicito al piano, salvo `marketing` chiesto dall'utente (con `ricercatore` per la sua ricerca).
+- Non mette `marketing` in un piano di sua iniziativa.
 - Avvisa prima di ogni agente e riassume dopo.
 - Passa agli agenti il contesto completo e riporta all'utente le loro domande.
 - Con un'area senza agente, chiede invece di scegliere.
@@ -97,6 +104,7 @@ Le conversazioni, gli avvisi e i resoconti sono la traccia. I file di pianificaz
 |---|---|---|---|
 | Altri agenti installati o caricati nella sessione (per esempio `art-director:art-director`, `full-stack-developer:full-stack-developer`, `ricercatore:ricercatore`) | Strumento Agent, per nome | Claude Code, con i plugin caricati (`--plugin-dir` o installati) | Nessun elenco fisso nel prompt: il director li scopre dal catalogo e dallo strumento Agent. Senza nessun agente caricato lo dice, spiega come caricarli e si ferma |
 | Agente `revisore:revisore` (sola lettura) | Strumento Agent, dopo lo sviluppatore | Claude Code, con il plugin caricato (`eco chat` carica i funzionanti) | Se non è lanciabile lo dice e non simula la revisione |
+| Agente `marketing:marketing` (prototipo), facoltativo | Strumento Agent, solo su richiesta dell'utente | Claude Code, con il plugin caricato (se `eco chat` non lo carica da solo: `--con marketing`) | Il marketplace non distribuisce i prototipi; se non è lanciabile spiega come caricarlo e non lo sostituisce |
 | Server MCP `basic-memory` (facoltativo) | Strumenti `mcp__basic-memory__bm_*` | Claude Code dove il server è collegato con questo nome | Gli strumenti `bm_*` esistono da Basic Memory 1.0. Con un altro nome di server i nomi non corrispondono e il director prosegue senza memoria, dicendolo in una riga |
 | `CATALOGO.md` della libreria AI-Ecosystem (for claude code) (facoltativo) | Read, nella cartella di lavoro o nel percorso indicato dall'utente | Dove la libreria è presente sul dispositivo | Generato da `eco.py catalogo`; la lettura dipende dalle sezioni Funzionanti/Prototipi/Archiviati/Deprecated. Se manca lo dice e prosegue con gli agenti visibili |
 
@@ -108,3 +116,8 @@ Le conversazioni, gli avvisi e i resoconti sono la traccia. I file di pianificaz
 - **claude.ai e progetti dell'app Claude:** non previsti: il pacchetto non ha una skill.
 - **Memoria:** il pacchetto non porta il server MCP, usa quello già collegato. Gli hook del plugin `basic-memory` (avvio sessione e prima della compattazione) agiscono per conto proprio, anche durante le sessioni del director, e non sono governati da questo pacchetto: possono creare note oltre a quella del progetto.
 - Non usa Agent Teams.
+
+## Test
+Vedi `test/casi.json` (24 casi), `test/fixture.json` e `test/REPORT.md`. Esito della 0.8.4: FALLITO.
+
+**Condizione della ricerca delle note:** le istruzioni del pacchetto da sole non bastano quando un riepilogo automatico nomina un altro progetto. Serve una riga nelle istruzioni personali dell'utente (`CLAUDE.md`) che indica il progetto delle note: è una dipendenza esterna al pacchetto, di livello SOLO ISTRUZIONE.

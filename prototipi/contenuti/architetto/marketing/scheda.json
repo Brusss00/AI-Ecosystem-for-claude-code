@@ -1,0 +1,7 @@
+{
+  "avvio": "MANUAL",
+  "autonomia": 2,
+  "carica_con": [
+    "ricercatore"
+  ]
+}

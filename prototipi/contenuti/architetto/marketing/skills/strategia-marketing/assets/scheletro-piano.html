@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>Piano marketing - {{PRODOTTO}}</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:system-ui,sans-serif;max-width:60rem;margin:0 auto;padding:1rem;line-height:1.4;color:#16202e;background:#fff;overflow-wrap:anywhere}
+h1{margin:0;font-size:1.5rem}h2{font-size:1.15rem;margin:1.8rem 0 .6rem;border-bottom:2px solid #16202e}h3,h4{font-size:1rem;margin:0 0 .3rem}
+p{margin:.3rem 0}ul{margin:.3rem 0;padding-left:1.2rem}a{color:#0b4a99}
+.tag{display:inline-block;border:1px solid #16202e;border-radius:1rem;padding:0 .6rem;font-size:.85rem;font-weight:600}
+.dir{font-size:1.25rem;font-weight:700;border-left:6px solid #1f5fbf;padding-left:.7rem;margin:.8rem 0}
+.avviso{background:#fff1c2;border:2px solid #7a5600;border-radius:6px;padding:.4rem .7rem;font-weight:600}
+.prev{border:1px dashed #16202e;border-radius:4px;padding:0 .3rem;font-size:.8rem}
+.track{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.asse{text-align:center;font-size:.75rem;border-bottom:2px solid #16202e}
+.asse b,.asse span{display:block;white-space:nowrap}
+.asse b{font-size:.85rem}
+.asse .qui{background:#ffe3cc}
+.asse .qui::after{content:"\25C6";display:block;line-height:1}
+.riga{margin:.55rem 0}
+.riga p{font-size:.9rem;margin:0 0 .15rem}
+.riga .track{background:repeating-linear-gradient(90deg,#aab3c2 0 1px,#eef1f6 1px calc(100%/var(--n)));min-height:1.2rem;align-items:center}
+.barra,.attesa,.rombo,.uscita{grid-row:1;grid-column:var(--s)/span var(--d,1)}
+.barra,.attesa{height:.85rem;margin:0 2px;border-radius:4px}
+.barra{background:#1f5fbf}
+.attesa{background:#fff;border:2px dashed #16202e}
+.rombo{justify-self:center;width:.95rem;height:.95rem;transform:rotate(45deg);background:#a34700;border:2px solid #16202e}
+.uscita{justify-self:center;border-left:.65rem solid transparent;border-right:.65rem solid transparent;border-bottom:1.1rem solid #16202e}
+.dec{color:#7a3500;font-weight:700}
+.finestra,.riserva{grid-row:1;grid-column:var(--s)/span var(--d,1);height:.95rem;margin:0 2px;border:2px solid #16202e}
+.finestra{background:#2e7d32;border-radius:1rem}
+.riserva{background:repeating-linear-gradient(135deg,#fff 0 3px,#2e7d32 3px 5px);border-style:dotted}
+.conf,.mosse{display:grid;gap:.5rem;font-size:.9rem}
+.conf{grid-template-columns:repeat(auto-fit,minmax(min(17rem,100%),1fr))}
+.conf dl{display:grid;grid-template-columns:5.5rem minmax(0,1fr);gap:.2rem .5rem;margin:.3rem 0 0}
+.conf dt{font-weight:700}.conf dd{margin:0}
+.scartata{border:2px dashed #16202e;border-radius:8px;padding:.5rem .7rem}
+summary{cursor:pointer}summary h2{display:inline-block;margin:.9rem 0 .3rem}
+.percorso{display:grid;gap:.4rem;align-items:center}
+.nodo,.canale{border:2px solid #16202e;border-radius:8px;padding:.5rem .7rem}
+.canale{border-color:#1f5fbf;margin:.3rem 0}
+.meta{background:#16202e;color:#fff}
+.freccia{text-align:center;font-size:1.6rem;font-weight:700}
+.freccia::before{content:"\2193"}
+.misure{display:grid;gap:.5rem;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr))}
+.voce{display:grid;grid-template-columns:minmax(0,8rem) minmax(0,1fr) 4.5rem;gap:.5rem;align-items:center;font-size:.9rem;margin:.3rem 0}
+.voce i{display:block;background:#eef1f6;height:.85rem}
+.voce i::before{content:"";display:block;height:100%;width:calc(var(--p)*1%);background:#1f5fbf;border-radius:0 4px 4px 0}
+.voce span:last-child{text-align:right}
+.budget{display:flex;height:1.3rem;border:2px solid #16202e;margin:.5rem 0}
+.spesa{background:#1f5fbf}
+.parte{background:repeating-linear-gradient(45deg,#fff 0 4px,#5c6678 4px 6px)}
+.budget .spesa{flex:0 0 calc(var(--p)*1%)}
+.budget .parte{flex:1}
+.legenda{display:flex;flex-wrap:wrap;gap:.3rem 1.5rem}
+.legenda i{display:inline-block;width:1rem;height:1rem;border:2px solid #16202e;margin-right:.35rem;vertical-align:-.15rem}
+.grande{font-size:1.8rem;font-weight:700}
+.fondo{font-size:.9rem}
+@media(min-width:40rem){.percorso{grid-template-columns:minmax(0,1fr) auto minmax(0,1.4fr) auto minmax(0,1fr)}.freccia::before{content:"\2192"}}
+@media print{*{print-color-adjust:exact;-webkit-print-color-adjust:exact}details::details-content{content-visibility:visible;display:block}}
+</style>
+</head>
+<body>
+<header>
+<h1>{{PRODOTTO}}</h1>
+<span class="tag">Fase: {{FASE}}</span>
+<p class="dir">{{DIREZIONE_IN_UNA_FRASE}}</p>
+<!-- SOLO SE INCOMPLETO -->
+<p class="avviso">&#9888; Prodotto incompleto: {{COSA_MANCA}}</p>
+</header>
+
+<h2>Linea del tempo</h2>
+<div style="--n:{{NUMERO_SETTIMANE}}">
+<div class="track asse">
+<!-- RIPETI per ogni colonna; class="qui" solo dove c'e una decisione; senza date vere togli lo span; oltre 8 colonne lo span solo nella 1a, 3a, 5a... -->
+<div><b>S{{N}}</b><span>{{GIORNO_MESE}}</span></div>
+<div class="qui"><b>S{{N}}</b><span>{{GIORNO_MESE}}</span></div>
+</div>
+<!-- RIPETI una riga per attività: s = settimana di inizio, d = durata in settimane -->
+<div class="riga"><p>{{ATTIVITA}} &middot; S{{DA}}-S{{A}} &middot; {{ORE}} h</p><div class="track"><span class="barra" style="--s:{{S}};--d:{{D}}"></span></div></div>
+<!-- SOLO SE un'attesa obbligatoria condiziona il piano: con durata letta sulla fonte -->
+<div class="riga"><p><b>Attesa:</b> {{COSA}}, {{DURATA}} &middot; S{{DA}}-S{{A}}</p><div class="track"><span class="attesa" style="--s:{{S}};--d:{{D}}"></span></div></div>
+<!-- durata non letta sulla fonte: solo testo, nessuna barra -->
+<div class="riga"><p><b>Attesa:</b> {{COSA}}, durata da verificare</p></div>
+<!-- DECISIONE: una riga al suo posto nel tempo; RIPETI se sono piu d'una -->
+<div class="riga"><p class="dec">&#9670; DECISIONE in S{{N}}: {{CONTINUA_O_CAMBIA}}</p><div class="track"><span class="rombo" style="--s:{{S}}"></span></div></div>
+<!-- MOMENTO: finestra consigliata e di riserva (in sviluppo o pre-alpha: del prossimo passo) -->
+<div class="riga"><p><b>&#9733; Finestra consigliata</b> &middot; S{{DA}}-S{{A}}</p><div class="track"><span class="finestra" style="--s:{{S}};--d:{{D}}"></span></div></div>
+<div class="riga"><p>&#9734; Finestra di riserva &middot; S{{DA}}-S{{A}}</p><div class="track"><span class="riserva" style="--s:{{S}};--d:{{D}}"></span></div></div>
+<!-- SOLO SE c'è un'uscita o un evento fisso -->
+<div class="riga"><p><b>&#9650; {{USCITA}} in S{{N}}</b></p><div class="track"><span class="uscita" style="--s:{{S}}"></span></div></div>
+</div>
+
+<h2>Momento</h2>
+<p><b>&#9733; Consigliata:</b> {{DATE_O_SETTIMANE}}. Fiducia {{ALTA_MEDIA_BASSA}}: {{PERCHE}}. È una stima, non una garanzia.</p>
+<p><b>&#9734; Riserva:</b> {{DATE_O_SETTIMANE}}, se {{CONDIZIONE}}</p>
+<p><b>Da evitare:</b> {{PERIODI_E_MOTIVO}}</p>
+<p><b>Cambia data se:</b> {{SEGNALE}}</p>
+<p><b>Post (ipotesi da provare):</b> {{GIORNO_E_FASCIA_CON_FUSO}}. Si misura: {{COME}}</p>
+
+<h2>Concorrenti</h2>
+<!-- CON DATI: schede, spunto, spazio libero, mosse, scartate -->
+<div class="conf">
+<!-- RIPETI una scheda per ogni concorrente della ricerca, anche oltre 5; senza pagina aperta: "da verificare" al posto della data; dato mancante: "non trovato" -->
+<div class="nodo"><h3><a href="{{URL_HTTPS}}">{{NOME}}</a></h3><p>controllato il {{DATA}}</p><dl>
+<dt>Per chi</dt><dd>{{PER_CHI}}</dd>
+<dt>Promessa</dt><dd>{{PROMESSA}}</dd>
+<dt>Prezzo</dt><dd>{{PREZZO}}</dd>
+<dt>Canali e metodi</dt><dd>{{CANALI_METODI}}</dd>
+<dt>Punti forti</dt><dd>{{PUNTI_FORTI}}</dd>
+<dt>Critiche</dt><dd>{{CRITICHE_CON_ANNO_O_DATA}}</dd>
+</dl></div>
+</div>
+<!-- SOLO SE un concorrente è escluso dal confronto: una sola riga; RIPETI nome, data e motivo, separati da ";" -->
+<p><b>Esclusi dal confronto:</b> <a href="{{URL_HTTPS}}">{{NOME}}</a> (controllato il {{DATA}}): {{MOTIVO}}</p>
+<p><b>Spunto dai loro modi:</b> {{SPUNTO_E_COSA_CAMBIARE_O_NESSUNO_TROVATO}}</p>
+<p><b>Spazio libero:</b> {{SPAZIO}} &middot; Chi lo copre già: {{CONTROLLO_PER_CONCORRENTE}}</p>
+<!-- SOLO SE non c'è uno spazio credibile: al posto della riga sopra -->
+<p><b>Nessuno spazio credibile:</b> {{MOTIVO_CON_CHI_LO_COPRE}} Prossima prova: {{PUBBLICO_PIU_STRETTO_O_PROVA}}</p>
+<!-- SOLO SE ci sono mosse di marketing -->
+<h3>Mosse di marketing (subito)</h3>
+<div class="mosse">
+<!-- RIPETI per ogni mossa; in tutto, con le proposte, fino a 3 -->
+<div class="canale"><h4>{{COSA}} &middot; {{ORE}} h &middot; {{SPESA}}</h4>
+<p><b>Critica o mancanza:</b> {{CRITICA}} <a href="{{URL_HTTPS}}">fonte</a> ({{DATA}})</p>
+<p><b>Chi lo offre già:</b> {{CONTROLLO_PER_CONCORRENTE}}</p>
+<!-- SOLO SE qualcuno la offre già -->
+<p><b>Differenza:</b> {{IN_COSA_E_DIVERSA}}</p>
+<p><b>Perché puoi farlo:</b> {{ORE_BUDGET_FUNZIONI}}</p>
+<p><b>Verifica:</b> {{PROVA_A_BASSO_COSTO_E_SOGLIA}}</p></div>
+</div>
+<!-- SOLO SE ci sono proposte che richiedono sviluppo -->
+<h3>Proposte di prodotto</h3>
+<div class="mosse">
+<!-- RIPETI per ogni proposta -->
+<div class="canale"><h4>{{COSA}} <span class="prev">proposta di prodotto</span></h4>
+<p><b>Critica o mancanza:</b> {{CRITICA}} <a href="{{URL_HTTPS}}">fonte</a> ({{DATA}})</p>
+<p><b>Chi lo offre già:</b> {{CONTROLLO_PER_CONCORRENTE}}</p>
+<!-- SOLO SE qualcuno la offre già -->
+<p><b>Differenza:</b> {{IN_COSA_E_DIVERSA}}</p>
+<p><b>Perché puoi farlo:</b> {{ORE_DI_SVILUPPO_NOTE_O_NON_NOTE_BUDGET_FUNZIONI}}</p>
+<p><b>Verifica:</b> {{PROVA_A_BASSO_COSTO_E_SOGLIA}}</p></div>
+</div>
+<!-- SOLO SE un'idea è già coperta e senza una differenza vera -->
+<h3>Scartate</h3>
+<div class="mosse">
+<!-- RIPETI per ogni idea scartata -->
+<div class="scartata"><p><b>Scartata:</b> {{COSA}}. La offre già: {{CHI_E_A_CHE_PREZZO}}</p></div>
+</div>
+<!-- SENZA DATI: al posto di tutto il blocco sopra -->
+<p><b>Concorrenti: {{NON_CERCATI_O_NON_TROVATI}}.</b> {{MOTIVO}}</p>
+
+<h2>Canali</h2>
+<div class="percorso">
+<div class="nodo"><h3>Pubblico</h3><p>{{PUBBLICO_IN_POCHE_PAROLE}}</p></div>
+<div class="freccia" aria-hidden="true"></div>
+<div>
+<!-- RIPETI per ogni canale (da 1 a 3) -->
+<div class="canale"><h3>{{CANALE}}</h3><p>{{PERCHE_IN_POCHE_PAROLE}}</p><p class="fondo">Pubblico: {{PROVA}} &middot; {{FORMATO}} &middot; {{ORE}} &middot; {{COSTO}} &middot; Autopromozione: {{REGOLE_O_DA_VERIFICARE}}</p></div>
+</div>
+<div class="freccia" aria-hidden="true"></div>
+<div class="nodo meta"><h3>Azione voluta</h3><p>{{AZIONE}}</p></div>
+</div>
+<p class="fondo">Fuori per ora: {{ESCLUSI_CON_MOTIVO}}</p>
+
+<h2>Budget e ore</h2>
+<!-- BUDGET NOTO: tieni la barra anche con spesa 0, budget tutto impegnato o budget 0; p = spesa prevista / budget x 100 (budget 0: p = 0) -->
+<p><span class="grande">{{BUDGET_TOTALE}}</span> di budget</p>
+<div class="budget" aria-hidden="true"><i class="spesa" style="--p:{{P}}"></i><i class="parte"></i></div>
+<p class="legenda"><span><i class="spesa" aria-hidden="true"></i>Spesa prevista: <b>{{SPESA_PREVISTA}}</b></span> <span><i class="parte" aria-hidden="true"></i>Da parte: <b>{{DA_PARTE}}</b></span></p>
+<!-- BUDGET NON NOTO: al posto delle tre righe sopra -->
+<p><b>Budget non indicato</b></p>
+<!-- SOLO SE ci sono voci di spesa: una riga per voce -->
+<ul>
+<li>{{VOCE}}: {{IMPORTO}}</li>
+<!-- voce in un'altra valuta senza cambio verificato -->
+<li>{{VOCE}}: {{IMPORTO_NELLA_SUA_VALUTA}}, riservati {{RISERVA}}. Cambio e imposte da verificare; se supera il budget, decidi prima di pagare.</li>
+</ul>
+<!-- ORE: tieni UNA sola delle tre alternative -->
+<!-- A: ore uguali ogni settimana; una sola riga; p = ore / ore disponibili x 100 -->
+<h3>Ore</h3>
+<div class="voce"><span>Ogni settimana (S1&#8209;S{{NUMERO_SETTIMANE}})</span><i style="--p:{{P}}"></i><span>{{ORE}} h</span></div>
+<p class="fondo">{{ORE_TOTALI}} h in tutto, disponibili {{ORE_DISPONIBILI}} h a settimana</p>
+<!-- B: ore diverse tra le settimane -->
+<h3>Ore per settimana (disponibili: {{ORE_DISPONIBILI}})</h3>
+<!-- RIPETI per ogni settimana; p = ore / ore disponibili x 100 -->
+<div class="voce"><span>S{{N}}</span><i style="--p:{{P}}"></i><span>{{ORE}} h</span></div>
+<!-- C: ore disponibili non note (al posto di A o B), senza barre; ore uguali: "5 h a settimana per 6 settimane"; diverse: "S1 5 h, S2 4 h, ..." -->
+<p><b>Ore:</b> {{ORE_PER_SETTIMANA}}; {{ORE_TOTALI}} h in tutto. Ore disponibili non indicate.</p>
+
+<div class="fondo">
+<h2>Pubblico e messaggio</h2>
+<p><b>Problema:</b> {{PROBLEMA}}</p>
+<p><b>Messaggio:</b> {{MESSAGGIO}}</p>
+<!-- due righe, sempre entrambe, concorrente per concorrente con i nomi; per chi non li usa: "non risulta dalle pagine lette"; senza ricerca: "non controllato, concorrenti non cercati" (o "non trovati") -->
+<p><b>Chi usa già questo pubblico:</b> {{CHI_USA_PUBBLICO_O_NON_CONTROLLATO}}</p>
+<p><b>Chi usa già questo tono:</b> {{CHI_USA_TONO_O_NON_CONTROLLATO}}; posizionamento: {{CHI_USA_POSIZIONAMENTO_O_NON_CONTROLLATO}}</p>
+<!-- SOLO SE ci sono funzioni non presenti -->
+<p><span class="prev">prevista</span> {{FUNZIONI_PREVISTE}}</p>
+<h2>Misure</h2>
+<div class="misure">
+<!-- RIPETI per ogni misura -->
+<div class="nodo"><h3>{{MISURA}} &middot; {{DATA}}</h3><p>&#10003; Continua: {{SOGLIA_SI}}</p><p>&#10007; Cambia: {{SOGLIA_NO}}</p>
+<!-- SOLO SE tra le due soglie resta un intervallo -->
+<p>&#8596; Nel mezzo ({{INTERVALLO}}): {{COSA_FARE}}</p></div>
+</div>
+<details><summary><h2>Ipotesi e stime</h2></summary>
+<ul><li>{{IPOTESI}}</li></ul>
+</details>
+<details><summary><h2>Fonti</h2></summary>
+<ul><li>{{DATO}} <a href="{{URL_HTTPS}}">{{NOME_FONTE}}</a> (controllata il {{DATA}})</li></ul>
+</details>
+<h2>Da approvare</h2>
+<ul><li>{{AZIONE_DA_APPROVARE}}</li></ul>
+</div>
+</body>
+</html>

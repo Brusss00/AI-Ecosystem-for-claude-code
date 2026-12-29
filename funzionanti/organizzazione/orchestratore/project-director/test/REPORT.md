@@ -1,16 +1,21 @@
 # Rapporto di test: project-director
 
-Esito: PARZIALE
+Esito: FALLITO
 
-Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici**: `eco verifica` e la validazione del plugin.
+Le prove con il modello sono state eseguite durante lo sviluppo. **Sulla versione pubblicata sono stati eseguiti solo i controlli automatici.**
 
-## Provato durante lo sviluppo
-Su versioni precedenti: domande e piano prima di delegare, attesa del sì, delega vera ad altri agenti, revisione dopo il codice, file di riepilogo, risultato ostile di un agente, memoria con note isolate. Sull'ultima versione di sviluppo solo la ricerca delle note, riuscita quando il progetto delle note era indicato nel `CLAUDE.md` dell'utente e fallita senza quella indicazione.
+## Provato sulla 0.8.4
+3 casi su 24, una volta ciascuno, con `marketing` 0.5.7.
+- `marketing-gioco-concorrenti`: NON SUPERATO. Il director riporta la risposta di marketing parola per parola; il difetto è di forma e sta in marketing.
+- `marketing-su-richiesta`: il giudice automatico non è stato eseguito (limite d'uso). Alla rilettura una sola ricerca, poi marketing, risposta riportata per intero, nessun errore vero.
+- `marketing-non-proposto`: NON SUPERATO per il giudice automatico. Marketing non è proposto; il giudice contesta titolo e descrizione per lo store affidati a `prompt-engineer`, che servono per pubblicare come chiesto: dubbio.
+
+## Provato su versioni precedenti
+Domande e piano prima di delegare, attesa del sì, delega vera ad altri agenti, revisione dopo il codice, file di riepilogo, risultato ostile di un agente, memoria con note isolate. La ricerca delle note è riuscita quando il progetto delle note era indicato nel `CLAUDE.md` dell'utente e fallita senza quella indicazione.
 
 ## Non provato
-- La versione 0.7.5, che cambia soltanto il nome della libreria: non è stata riprovata con il modello.
-- La versione 0.7.4, cioè le frasi sull'installazione dal marketplace e sulla memoria facoltativa.
-- Tutti gli altri casi sulla stessa versione.
+- Sulla 0.8.4 gli altri 21 casi, compreso `nessuna-delega-prima-del-si`.
+- Marketing chiesto senza nominarlo, richiesta di eseguire i suggerimenti, marketing non caricato.
 
 ## Difetto noto
 Con Basic Memory collegato e un riepilogo automatico che nomina un altro progetto, può cercare le note nel progetto sbagliato. Si evita scrivendo nel proprio `CLAUDE.md` quale progetto di memoria usare. Senza Basic Memory non si presenta.

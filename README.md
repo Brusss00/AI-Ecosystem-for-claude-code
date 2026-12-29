@@ -17,6 +17,8 @@ La libreria contiene istruzioni e uno strumento di comando, `eco`. **Non contien
 | `creatore-agenti` | Crea e mantiene altri agenti in questa libreria |
 | `creatore-skill` | Crea e mantiene le skill, cioè istruzioni riutilizzabili |
 
+C'è anche un **prototipo**, `marketing`: su richiesta suggerisce come far conoscere app, giochi, siti e servizi, con un piano visivo. Non pubblica e non spende. Le sue prove non sono complete e non è nel marketplace: si apre con `eco chat marketing`, che carica anche `ricercatore`.
+
 Rispondono in italiano.
 
 ## Cosa serve

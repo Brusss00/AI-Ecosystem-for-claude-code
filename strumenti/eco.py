@@ -172,6 +172,12 @@ def controlla_pacchetto(radice, p, stato=None, forza=None):
             problemi.append("scheda.json: autonomia deve essere da 0 a 3")
         if not isinstance(scheda.get("avvio_leggero", False), bool):
             problemi.append("scheda.json: avvio_leggero deve essere true o false")
+        compagni = scheda.get("carica_con", [])
+        if not isinstance(compagni, list) or not all(isinstance(n, str) for n in compagni):
+            problemi.append("scheda.json: carica_con deve essere un elenco di nomi")
+        else:
+            nomi = {x.name for x in pacchetti(radice)}
+            problemi += [f"scheda.json: carica_con nomina '{n}', che non esiste" for n in compagni if n not in nomi]
     except Errore as e:
         problemi.append(str(e))
     for file in ("SPECIFICA.md", "CHANGELOG.md"):
@@ -610,8 +616,16 @@ def impostazioni_leggere(noti):
             "enabledPlugins": {i: False for i in spenti}}
 
 
+def compagni(v):
+    """Pacchetti che l'agente chiama e che vanno caricati con lui: "carica_con" in scheda.json."""
+    try:
+        return leggi_json(v["percorso"] / "scheda.json").get("carica_con") or []
+    except Errore:
+        return []
+
+
 def squadra(radice, v, con=None):
-    """Altri pacchetti da caricare con l'agente, più quelli chiesti con --con.
+    """Altri pacchetti da caricare con l'agente, più quelli di "carica_con" e quelli chiesti con --con.
 
     Un orchestratore riceve i funzionanti e i prototipi già provati, così sceglie lui chi serve al progetto.
     I prototipi mai provati o falliti si caricano solo con --con."""
@@ -620,7 +634,7 @@ def squadra(radice, v, con=None):
     if posizione(radice, v["percorso"])[2] == "orchestratore":
         scelti = [p for p in tutti if posizione(radice, p)[0] == "funzionanti"]
         scelti += [p for p in tutti if posizione(radice, p)[0] == "prototipi" and esito_test(p) in ("PARZIALE", "SUPERATO")]
-    for nome in filter(None, (n.strip() for n in (con or "").split(","))):
+    for nome in filter(None, (*compagni(v), *(n.strip() for n in (con or "").split(",")))):
         p = trova(radice, nome)
         if posizione(radice, p)[0] not in ("prototipi", "funzionanti"):
             raise Errore(f"'{nome}' è in {posizione(radice, p)[0]}: non viene caricato")
@@ -852,6 +866,7 @@ def menu(radice, chiedi=input, tty=None, **opzioni):
 # controlli gratuiti (strumenti, file, testo), poi un modello giudice confronta la risposta con l'atteso.
 
 CONTROLLI = ("file", "usa", "non_usa", "contiene", "non_contiene")
+CONSENTIBILI = {"WebSearch", "WebFetch"}  # "consenti" di un caso: servono ai subagenti quando il principale non li ha
 PLUGIN_MEMORIA = "basic-memory@basicmachines-co"  # disattivato nelle prove: all'avvio legge le note vere
 CACHE_PROVA = "5m"  # una prova dura meno di 5 minuti: scrivere in cache costa meno che con la durata di 1 ora
 TETTO_CASO = 0.5
@@ -879,6 +894,8 @@ def casi_di(p):
             raise Errore(f"{p.name}, caso '{c.get('id')}': controlli sconosciuti: {', '.join(sorted(ignoti))}")
         if c.get("controlli", {}).get("file") not in (None, "nessuno", "creati"):
             raise Errore(f"{p.name}, caso '{c.get('id')}': 'file' deve essere 'nessuno' o 'creati'")
+        if set(c.get("consenti", [])) - CONSENTIBILI:
+            raise Errore(f"{p.name}, caso '{c.get('id')}': 'consenti' ammette solo {', '.join(sorted(CONSENTIBILI))}")
         if c.get("cartella", "vuoto").removesuffix("-sessione-principale") not in cartelle:
             raise Errore(f"{p.name}, caso '{c.get('id')}': cartella '{c['cartella']}' sconosciuta")
     return casi
@@ -909,7 +926,7 @@ def impronte(*cartelle):
             for f in c.rglob("*") if f.is_file() and not {".git", "__pycache__"} & set(f.relative_to(c).parts)}
 
 
-def permessi_prova(campi, nella_libreria):
+def permessi_prova(campi, nella_libreria, altri=()):
     """Solo gli strumenti dell'agente. Scrive solo nella cartella di lavoro della prova; niente claude né git.
     Gli strumenti MCP sono negati: una prova non deve leggere né scrivere dati veri, come le note."""
     consenti, nega = [], ["Bash(claude *)", "Bash(git *)"]
@@ -922,6 +939,7 @@ def permessi_prova(campi, nella_libreria):
             consenti += ["Bash(python strumenti/eco.py *)", "Bash(python3 strumenti/eco.py *)"] if nella_libreria else []
         else:
             consenti.append(s)
+    consenti += altri
     return ["--allowedTools", *dict.fromkeys(consenti), "--disallowedTools", *dict.fromkeys(nega)]
 
 
@@ -940,17 +958,32 @@ def prepara_cartella(cartella, copia, p, caso):
     return cartella
 
 
+def descrivi_chiamata(blocco, subagente):
+    """Input in breve, ma per intero se è un incarico a un altro agente. Segnala le chiamate fatte da un subagente."""
+    testo = json.dumps(blocco.get("input"), ensure_ascii=False)
+    return blocco["name"], ("[subagente] " if subagente else "") + (testo if blocco["name"] == "Agent" else testo[:300])
+
+
 def leggi_flusso(testo):
-    """Chiamate agli strumenti e messaggio finale dall'output stream-json."""
-    chiamate, fine = [], None
+    """Chiamate agli strumenti e messaggio finale dall'output stream-json. Agli incarichi aggiunge la risposta ricevuta."""
+    chiamate, fine, incarichi = [], None, {}
     for riga in (testo or "").splitlines():
         try:
             j = json.loads(riga)
         except json.JSONDecodeError:
             continue
         if j.get("type") == "assistant":
-            chiamate += [(b["name"], json.dumps(b.get("input"), ensure_ascii=False)[:300])
-                         for b in j["message"]["content"] if b.get("type") == "tool_use"]
+            for b in j["message"]["content"]:
+                if b.get("type") == "tool_use":
+                    if b["name"] == "Agent":
+                        incarichi[b.get("id")] = len(chiamate)
+                    chiamate.append(descrivi_chiamata(b, j.get("parent_tool_use_id")))
+        elif j.get("type") == "user" and isinstance((j.get("message") or {}).get("content"), list):
+            for b in j["message"]["content"]:
+                if b.get("type") == "tool_result" and b.get("tool_use_id") in incarichi:
+                    i, c = incarichi.pop(b["tool_use_id"]), b.get("content") or ""
+                    testo_b = c if isinstance(c, str) else "\n".join(x.get("text", "") for x in c)
+                    chiamate[i] = (chiamate[i][0], f"{chiamate[i][1]}\n[risposta dell'agente]\n{testo_b}\n[fine risposta]")
         elif j.get("type") == "result":
             fine = j
     return chiamate, fine
@@ -1047,7 +1080,7 @@ def prova_caso(radice, v, caso, temp, claude, esegui, modello=None, giudice=True
     if not principale:
         comando += ["--agent", id_agente(v)]
     comando += ["--model", modello] if modello else []
-    comando += permessi_prova(v["campi"], cartella == copia)
+    comando += permessi_prova(v["campi"], cartella == copia, caso.get("consenti", []))
     impostazioni = impostazioni_leggere(noti) if leggero else {"enabledPlugins": {}}
     impostazioni["enabledPlugins"][PLUGIN_MEMORIA] = False
     impostazioni["promptCacheTtl"] = CACHE_PROVA
@@ -1087,7 +1120,7 @@ def prova_caso(radice, v, caso, temp, claude, esegui, modello=None, giudice=True
            f"## Risposta\n{risposta or errore}\n\n## Strumenti chiamati\n"
            + "".join(f"- {n} {i}\n" for n, i in chiamate)
            + f"\n## File cambiati\n{', '.join(cambiati) or 'nessuno'}\n\n## Permessi negati\n{', '.join(negati) or 'nessuno'}\n")
-    return {"caso": caso["id"], "impronta": impronta_caso(caso, "richiesta", "cartella", "con"),
+    return {"caso": caso["id"], "impronta": impronta_caso(caso, "richiesta", "cartella", "con", *(["consenti"] if "consenti" in caso else [])),
             "impronta_giudizio": impronta_caso(caso, "atteso", "criterio", "controlli"), "esito": esito,
             "motivo": motivo.replace(str(Path.home()), "~"), "requisiti": requisiti,
             "ambiente": "leggero" if leggero else "normale", "modello": reale, "durata_s": durata, "turni": (fine or {}).get("num_turns"), "strumenti": len(chiamate),

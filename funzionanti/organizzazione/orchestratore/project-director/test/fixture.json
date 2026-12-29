@@ -1,0 +1,10 @@
+{
+  "prealpha": {
+    "progetto.md": "# Scontrino (materiale di prova, app inventata)\n\n## Cos'è\nApp per conservare gli scontrini e ricordare quando scadono le garanzie di ciò che si compra.\n\n## Piattaforma\nAndroid.\n\n## Fase\nPre-alpha: una prima versione si installa a mano con un file APK; è incompleta e a volte si chiude.\n\n## Funzioni presenti\n- inserimento a mano di uno scontrino\n- foto dello scontrino\n- elenco degli scontrini\n\n## Funzioni previste\n- avviso prima della scadenza della garanzia\n- ricerca\n- esportazione in PDF\n\n## Risorse\n- Lavoro da solo.\n- 5 ore a settimana per il marketing.\n- Budget: 50 € in tutto.\n\n## Obiettivo\nChe diventi un'app usata davvero da un po' di persone.\n",
+    ".gitignore": "node_modules/\nbuild/\n.env\n"
+  },
+  "gioco-finestra": {
+    "progetto.md": "# Fari e Specchi (materiale di prova, gioco inventato)\n\nGioco di rompicapo per PC: si ruotano specchi per guidare la luce.\n\n## Stato\nVersione 1.0 completa e provata, non pubblicata. Non ho ancora un account venditore né una pagina sul negozio.\n\n## Funzioni presenti\n- rotazione degli specchi\n- 30 livelli\n- musica\n\n## Funzioni previste\n- editor di livelli\n\n## Risorse\n- Lavoro da solo, 6 ore a settimana per il marketing.\n- Budget: 150 € in tutto.\n- Vivo in Italia; vorrei venderlo su Steam a giocatori di tutto il mondo.\n",
+    ".gitignore": "node_modules/\n.env\n"
+  }
+}
